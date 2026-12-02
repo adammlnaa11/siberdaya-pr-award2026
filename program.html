@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Program & Lokasi • SIBERDAYA PR Award</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'], display: ['"Plus Jakarta Sans"', 'sans-serif'] },
+          colors: {
+            brand: {
+              950: '#0A2463',
+              900: '#103482',
+              800: '#1D4ED8',
+              700: '#2563EB',
+              500: '#3B82F6',
+              gold: '#F59E0B',
+              goldLight: '#FBBF24'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body {
+      background:
+        radial-gradient(circle at 0% 22%, rgba(37, 99, 235, 0.16) 0%, rgba(255, 255, 255, 0) 38%),
+        radial-gradient(circle at 0% 78%, rgba(245, 158, 11, 0.15) 0%, rgba(255, 255, 255, 0) 38%),
+        radial-gradient(circle at 100% 24%, rgba(245, 158, 11, 0.16) 0%, rgba(255, 255, 255, 0) 38%),
+        radial-gradient(circle at 100% 78%, rgba(37, 99, 235, 0.16) 0%, rgba(255, 255, 255, 0) 40%),
+        linear-gradient(90deg, #EBF3FF 0%, #F9FBFF 22%, #FFFFFF 50%, #FFFDF7 78%, #FFF6DF 100%);
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(29, 78, 216, 0.14);
+      box-shadow: 0 10px 30px -12px rgba(10, 36, 99, 0.12);
+    }
+    .glass-gold {
+      background: linear-gradient(145deg, rgba(255, 251, 235, 0.96), rgba(239, 246, 255, 0.94));
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      box-shadow: 0 14px 34px -12px rgba(245, 158, 11, 0.2);
+    }
+    .typing-dot { animation: typingBounce 1.4s infinite ease-in-out both; }
+    .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+    .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+    @keyframes typingBounce { 0%, 80%, 100% { transform: scale(0); opacity: 0.4; } 40% { transform: scale(1); opacity: 1; } }
+  </style>
+</head>
+<body class="antialiased selection:bg-brand-gold selection:text-slate-950">
+
+  <div id="scroll-progress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-brand-800 via-brand-gold to-brand-700 z-50 transition-all duration-150" style="width: 0%"></div>
+
+  <nav class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex justify-between items-center">
+      <a href="index.html" class="flex items-center gap-3">
+        <img src="info SIGAP 2026/logo.jpeg" alt="Logo SIBERDAYA" class="w-10 h-10 rounded-xl object-cover bg-white p-0.5 border border-slate-200 shadow-sm" />
+        <div>
+          <span class="font-display font-extrabold tracking-tight text-brand-950 text-base block leading-none">SIBERDAYA</span>
+          <span class="text-[10px] text-amber-600 font-bold tracking-wider uppercase">PR Award • 44.5B.01</span>
+        </div>
+      </a>
+      <div class="hidden md:flex items-center space-x-6 text-xs font-bold uppercase tracking-wider">
+        <a href="index.html" class="text-slate-600 hover:text-brand-800 transition">Beranda</a>
+        <a href="program.html" class="text-brand-800 border-b-2 border-brand-gold pb-1">Program & Lokasi</a>
+        <a href="dokumentasi.html" class="text-slate-600 hover:text-brand-800 transition">Dokumentasi</a>
+        <a href="tim.html" class="text-slate-600 hover:text-brand-800 transition">Tim</a>
+        <a href="faq.html" class="text-slate-600 hover:text-brand-800 transition">FAQ</a>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="openCommandSearch()" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-xl glass-card text-slate-700 hover:text-brand-950 transition">
+          <i data-lucide="search" class="w-3.5 h-3.5 text-amber-600"></i> Cari
+        </button>
+        <button onclick="toggleChat()" class="inline-flex items-center gap-1.5 text-xs font-bold px-4 py-2.5 rounded-xl bg-gradient-to-r from-brand-gold to-brand-goldLight text-slate-950 hover:brightness-105 transition shadow-md shadow-amber-500/20">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Tanya Siba & Daya
+        </button>
+        <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg glass-card text-brand-950"><i data-lucide="menu" class="w-5 h-5"></i></button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden px-4 pb-4 space-y-2 text-xs font-bold uppercase tracking-wider border-t border-slate-200 pt-3 bg-white/95">
+      <a href="index.html" class="block py-1.5 text-slate-600">Beranda</a>
+      <a href="program.html" class="block py-1.5 text-brand-800">Program & Lokasi</a>
+      <a href="dokumentasi.html" class="block py-1.5 text-slate-600">Dokumentasi</a>
+      <a href="tim.html" class="block py-1.5 text-slate-600">Tim</a>
+      <a href="faq.html" class="block py-1.5 text-slate-600">FAQ</a>
+    </div>
+  </nav>
+
+  <!-- Aksen Gelombang Atas Halus -->
+  <div class="relative w-full overflow-hidden pointer-events-none select-none">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none" class="w-full h-16 sm:h-24">
+      <defs>
+        <linearGradient id="topWaveBlueP" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#072264" />
+          <stop offset="50%" stop-color="#1D63DC" />
+          <stop offset="100%" stop-color="#93C5FD" stop-opacity="0.15" />
+        </linearGradient>
+        <linearGradient id="topWaveGoldP" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#F59E0B" />
+          <stop offset="55%" stop-color="#FACC15" />
+          <stop offset="100%" stop-color="#FEF08A" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <path d="M900,0 L1440,0 L1440,75 C1240,65 1060,38 900,0 Z" fill="#60A5FA" fill-opacity="0.18" />
+      <path d="M0,0 L780,0 C540,38 270,68 0,108 Z" fill="#DBEAFE" />
+      <path d="M0,0 L720,0 C490,30 240,54 0,88 Z" fill="url(#topWaveGoldP)" />
+      <path d="M0,0 L640,0 C420,22 200,40 0,68 Z" fill="url(#topWaveBlueP)" />
+    </svg>
+  </div>
+
+  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-16">
+    <!-- Header & Latar Belakang -->
+    <section>
+      <div class="max-w-3xl mb-8" data-aos="fade-up">
+        <span class="text-amber-600 text-xs font-bold uppercase tracking-widest">Strategi & Implementasi</span>
+        <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-brand-950 mt-2 mb-3">Program, Alur & Lokasi</h1>
+        <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+          SIBERDAYA menjembatani kebutuhan SDM industri bersama <strong class="text-brand-950">PT Pietra Cendekia Teknologi</strong> dan <strong class="text-brand-950">Mayomi</strong> dengan membuka akses pelatihan keterampilan kerja bagi masyarakat.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="glass-card rounded-2xl p-6 sm:p-8" data-aos="fade-up">
+          <h2 class="text-xl font-bold text-brand-800 mb-3">Latar Belakang Masalah</h2>
+          <p class="text-slate-700 text-sm leading-relaxed mb-3">
+            Berdasarkan kunjungan dan komunikasi dengan pihak perusahaan, ditemukan kendala dalam memperoleh calon tenaga kerja yang sesuai kebutuhan <strong class="text-brand-950">Mayomi</strong>. Di sisi lain, profesi di bidang <strong class="text-brand-950">massage dan refleksi</strong> masih menghadapi pandangan masyarakat yang belum sepenuhnya tepat.
+          </p>
+          <p class="text-slate-700 text-sm leading-relaxed">
+            Melalui <strong class="text-amber-700">SIGAP 2026</strong>, tim 44.5B.01 menghadirkan edukasi profesi, peluang kerja nyata, dan seleksi pelatihan dari dasar.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 sm:p-8" data-aos="fade-up" data-aos-delay="100">
+          <h2 class="text-xl font-bold text-brand-800 mb-3">5 Tujuan Program</h2>
+          <ul class="space-y-2.5 text-sm text-slate-700">
+            <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i> Membuka akses pelatihan keterampilan kerja bagi masyarakat.</li>
+            <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i> Memberikan pemahaman mengenai profesi di bidang massage dan wellness.</li>
+            <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i> Meningkatkan kompetensi dan kesiapan peserta memasuki dunia kerja.</li>
+            <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i> Mempertemukan kebutuhan tenaga kerja perusahaan dengan calon potensial.</li>
+            <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i> Mendorong pemberdayaan masyarakat melalui keterampilan & kesempatan kerja.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ringkasan Mitra Kolaborasi -->
+    <section data-aos="fade-up">
+      <div class="mb-6">
+        <span class="text-amber-600 text-xs font-bold uppercase tracking-widest">Sinergi Industri & Pemberdayaan</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-brand-950 mt-1">Ringkasan Mitra Kolaborasi</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">
+          Kolaborasi mahasiswa Ilmu Komunikasi UBSI kelas 44.5B.01 bersama mitra industri untuk menghubungkan informasi, pelatihan, dan peluang kerja.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="glass-gold rounded-2xl p-6 sm:p-7">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">MITRA INDUSTRI 01</span>
+            <span class="text-xs font-semibold text-slate-600">Massage & Wellness</span>
+          </div>
+          <h3 class="text-xl font-bold text-brand-950 mb-2">Mayomi</h3>
+          <p class="text-sm text-slate-700 leading-relaxed mb-3">
+            Mitra di bidang <strong>massage dan wellness</strong> yang menjadi rujukan pemetaan kebutuhan SDM industri melalui kunjungan dan komunikasi langsung tim pelaksana.
+          </p>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            <strong>Peran dalam program:</strong> Membantu mengarahkan kesesuaian kompetensi calon peserta dengan kebutuhan tenaga kerja di lapangan serta mendukung edukasi profesi kepada masyarakat.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 sm:p-7">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="px-3 py-1 rounded-full bg-blue-100 text-brand-800 text-xs font-bold">MITRA KOLABORASI 02</span>
+            <span class="text-xs font-semibold text-amber-700">Sinergi Program</span>
+          </div>
+          <h3 class="text-xl font-bold text-brand-950 mb-2">PT Pietra Cendekia Teknologi</h3>
+          <p class="text-sm text-slate-700 leading-relaxed mb-3">
+            Mitra kolaborasi bersama <strong>Mayomi</strong> dalam mendukung pelaksanaan program <strong>SIBERDAYA</strong> agar inisiatif pemberdayaan dan penyaluran informasi kerja berjalan terarah.
+          </p>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            <strong>Peran dalam program:</strong> Bersinergi dalam kerangka kolaborasi program bersama tim pelaksana dan mitra industri untuk memperluas dampak pemberdayaan masyarakat.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 6-Stage Timeline -->
+    <section data-aos="fade-up">
+      <div class="mb-6">
+        <span class="text-amber-600 text-xs font-bold uppercase tracking-widest">Roadmap Interaktif</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-brand-950 mt-1">6 Rangkaian Kegiatan SIBERDAYA</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">Klik salah satu dari 6 tahapan di bawah untuk melihat rincian aktivitasnya.</p>
+      </div>
+
+      <div id="timeline-tabs" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mb-4"></div>
+      <div id="timeline-detail" class="glass-gold rounded-2xl p-6"></div>
+    </section>
+
+    <!-- Lokasi dengan Tombol Salin Alamat & Google Maps -->
+    <section class="grid md:grid-cols-2 gap-6" data-aos="fade-up">
+      <div class="glass-gold rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">SOSIALISASI • SIGAP 2026</span>
+            <span class="text-xs font-bold text-brand-950 bg-white px-3 py-1 rounded-lg border border-slate-200">22 November 2026</span>
+          </div>
+          <h3 class="text-xl font-bold text-brand-950 mb-2">Lokasi Sosialisasi Program</h3>
+          <p id="addr-depok" class="text-sm text-slate-700 leading-relaxed mb-5">
+            Kantor RW 014, Jalan Kayumanis V Ujung, RT 05/RW 014, Kelurahan Baktijaya, Kecamatan Sukmajaya, Kota Depok (Area Lapangan Badminton).
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <button onclick="copyAddress('addr-depok', this)" class="px-4 py-2 rounded-xl bg-white border border-slate-300 text-xs font-bold text-brand-950 hover:border-brand-gold transition inline-flex items-center gap-1.5">
+            <i data-lucide="copy" class="w-3.5 h-3.5 text-amber-600"></i> Salin Alamat
+          </button>
+          <a href="https://maps.app.goo.gl/jaYWRF5eatYWW35b8?g_st=aw" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-brand-gold text-slate-950 text-xs font-bold hover:brightness-105 transition inline-flex items-center gap-1.5">
+            <i data-lucide="map" class="w-3.5 h-3.5"></i> Buka Google Maps
+          </a>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 rounded-full bg-blue-100 text-brand-800 text-xs font-bold">PELATIHAN KETERAMPILAN</span>
+            <span class="text-xs font-bold text-amber-700 bg-amber-50 px-3 py-1 rounded-lg border border-amber-200">Durasi 2 Minggu</span>
+          </div>
+          <h3 class="text-xl font-bold text-brand-950 mb-2">Lokasi Pelatihan Kerja</h3>
+          <p id="addr-kebayoran" class="text-sm text-slate-700 leading-relaxed mb-5">
+            Jl. Panjang No.39, RT.6/RW.4, Kebayoran Lama, Kota Jakarta Selatan, Daerah DKI Jakarta.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <button onclick="copyAddress('addr-kebayoran', this)" class="px-4 py-2 rounded-xl bg-white border border-slate-300 text-xs font-bold text-brand-950 hover:border-brand-gold transition inline-flex items-center gap-1.5">
+            <i data-lucide="copy" class="w-3.5 h-3.5 text-amber-600"></i> Salin Alamat
+          </button>
+          <a href="https://www.google.com/maps/search/?api=1&query=Jl.+Panjang+No.39+Kebayoran+Lama+Jakarta+Selatan" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-brand-gold text-slate-950 text-xs font-bold hover:brightness-105 transition inline-flex items-center gap-1.5">
+            <i data-lucide="map" class="w-3.5 h-3.5"></i> Buka Google Maps
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Simulasi Cek Kelayakan Peserta & Manfaat -->
+    <section class="grid lg:grid-cols-2 gap-8 pb-4" data-aos="fade-up">
+      <div class="glass-card rounded-2xl p-6 sm:p-8">
+        <span class="text-amber-600 text-xs font-bold uppercase tracking-widest">Simulasi Interaktif</span>
+        <h3 class="font-display text-2xl font-bold tracking-tight text-brand-950 mt-1 mb-2">Cek Kelayakan Peserta</h3>
+        <p class="text-xs text-slate-600 mb-5">Centang poin di bawah untuk mengecek kesesuaian dengan kriteria resmi SIBERDAYA:</p>
+
+        <div class="space-y-3 text-sm text-slate-700 mb-5">
+          <label class="flex items-start gap-3 p-3 rounded-xl bg-white/90 border border-slate-200 cursor-pointer hover:border-brand-gold">
+            <input type="checkbox" class="elig-check mt-1 accent-amber-500" onchange="checkEligibility()" />
+            <span>Berusia antara <strong>17 hingga 35 tahun</strong>.</span>
+          </label>
+          <label class="flex items-start gap-3 p-3 rounded-xl bg-white/90 border border-slate-200 cursor-pointer hover:border-brand-gold">
+            <input type="checkbox" class="elig-check mt-1 accent-amber-500" onchange="checkEligibility()" />
+            <span>Memiliki minat belajar dan bekerja di bidang <strong>massage dan refleksi</strong> (tidak wajib berpengalaman).</span>
+          </label>
+          <label class="flex items-start gap-3 p-3 rounded-xl bg-white/90 border border-slate-200 cursor-pointer hover:border-brand-gold">
+            <input type="checkbox" class="elig-check mt-1 accent-amber-500" onchange="checkEligibility()" />
+            <span>Bersedia mengikuti proses seleksi mitra dan pelatihan selama <strong>2 minggu</strong> di Kebayoran Lama, Jakarta Selatan.</span>
+          </label>
+          <label class="flex items-start gap-3 p-3 rounded-xl bg-white/90 border border-slate-200 cursor-pointer hover:border-brand-gold">
+            <input type="checkbox" class="elig-check mt-1 accent-amber-500" onchange="checkEligibility()" />
+            <span>Berkomitmen penuh menyelesaikan seluruh rangkaian program.</span>
+          </label>
+        </div>
+
+        <div id="elig-result" class="p-4 rounded-xl bg-blue-50/80 border border-blue-200 text-xs sm:text-sm text-slate-700">
+          Centang seluruh kriteria di atas untuk melihat status kelayakan.
+        </div>
+      </div>
+
+      <div class="glass-gold rounded-2xl p-6 sm:p-8">
+        <span class="text-amber-700 text-xs font-bold uppercase tracking-widest">Dampak Tiga Pihak</span>
+        <h3 class="font-display text-2xl font-bold tracking-tight text-brand-950 mt-1 mb-4">Manfaat Program SIBERDAYA</h3>
+        <div class="space-y-3 text-sm">
+          <div class="p-4 rounded-xl bg-white/90 border border-slate-200">
+            <p class="font-bold text-brand-800">Bagi Peserta</p>
+            <p class="text-slate-600 mt-0.5">Mendapatkan pelatihan keterampilan kerja dari dasar dan kesempatan kerja nyata.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-white/90 border border-slate-200">
+            <p class="font-bold text-brand-800">Bagi Masyarakat</p>
+            <p class="text-slate-600 mt-0.5">Memperluas akses pengembangan keterampilan dan informasi peluang kerja terpercaya.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-white/90 border border-slate-200">
+            <p class="font-bold text-brand-800">Bagi Perusahaan</p>
+            <p class="text-slate-600 mt-0.5">Membantu Mayomi & mitra mendapatkan calon tenaga kerja kompeten sesuai kebutuhan.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Aksen Gelombang Bawah Menempel ke Footer -->
+  <div class="relative w-full overflow-hidden pointer-events-none select-none">
+    <svg viewBox="0 0 1440 150" preserveAspectRatio="none" class="w-full h-20 sm:h-32 block">
+      <defs>
+        <linearGradient id="botWaveBlueLP" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#072264" />
+          <stop offset="60%" stop-color="#2575FC" />
+          <stop offset="100%" stop-color="#93C5FD" stop-opacity="0.1" />
+        </linearGradient>
+        <linearGradient id="botWaveGoldRP" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#F59E0B" stop-opacity="0" />
+          <stop offset="35%" stop-color="#F59E0B" />
+          <stop offset="100%" stop-color="#FACC15" />
+        </linearGradient>
+        <linearGradient id="botWaveBlueRP" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#1D5BFF" />
+          <stop offset="65%" stop-color="#072264" />
+          <stop offset="100%" stop-color="#04133B" />
+        </linearGradient>
+      </defs>
+      <path d="M0,95 C230,52 470,88 720,150 L0,150 Z" fill="url(#botWaveBlueLP)" />
+      <path d="M520,150 C860,105 1170,65 1440,8 L1440,150 Z" fill="#DBEAFE" />
+      <path d="M560,150 C890,112 1180,76 1440,24 L1440,150 Z" fill="url(#botWaveGoldRP)" />
+      <path d="M650,150 C950,120 1210,94 1440,54 L1440,150 Z" fill="url(#botWaveBlueRP)" />
+    </svg>
+  </div>
+
+  <!-- Footer 3 Baris -->
+  <footer class="border-t border-slate-200/80 bg-white py-8 px-4 text-center text-xs text-slate-600 space-y-2">
+    <p class="font-bold text-brand-950">SIBERDAYA • Sinergi Beasiswa dan Pemberdayaan Karya</p>
+    <p class="text-slate-600 font-medium">Ilmu Komunikasi UBSI Kelas 44.5B.01</p>
+    <div class="flex flex-wrap items-center justify-center gap-4 pt-1">
+      <a href="https://www.instagram.com/siberdaya_id/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-brand-800 font-semibold hover:underline">
+        <img src="info SIGAP 2026/logo ig.jpeg" alt="IG" class="w-4 h-4 rounded object-cover inline-block" />
+        <span>@siberdaya_id</span>
+      </a>
+      <a href="https://wa.me/6282319709626?text=Halo%20SIBERDAYA%2C%20saya%20butuh%20info%20lebih%20lengkap%20seputar%20program." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-emerald-700 font-semibold hover:underline">
+        <img src="info SIGAP 2026/logo wa.jpeg" alt="WA" class="w-4 h-4 rounded object-cover inline-block" />
+        <span>+62 823-1970-9626</span>
+      </a>
+    </div>
+  </footer>
+
+  <div id="global-overlays"></div>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

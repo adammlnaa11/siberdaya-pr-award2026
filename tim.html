@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tim Divisi 44.5B.01 • SIBERDAYA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'], display: ['"Plus Jakarta Sans"', 'sans-serif'] },
+          colors: {
+            brand: {
+              950: '#0A2463',
+              900: '#103482',
+              800: '#1D4ED8',
+              700: '#2563EB',
+              500: '#3B82F6',
+              gold: '#F59E0B',
+              goldLight: '#FBBF24'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body {
+      background:
+        radial-gradient(circle at 0% 22%, rgba(37, 99, 235, 0.16) 0%, rgba(255, 255, 255, 0) 38%),
+        radial-gradient(circle at 0% 78%, rgba(245, 158, 11, 0.15) 0%, rgba(255, 255, 255, 0) 38%),
+        radial-gradient(circle at 100% 24%, rgba(245, 158, 11, 0.16) 0%, rgba(255, 255, 255, 0) 38%),
+        radial-gradient(circle at 100% 78%, rgba(37, 99, 235, 0.16) 0%, rgba(255, 255, 255, 0) 40%),
+        linear-gradient(90deg, #EBF3FF 0%, #F9FBFF 22%, #FFFFFF 50%, #FFFDF7 78%, #FFF6DF 100%);
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(29, 78, 216, 0.14);
+      box-shadow: 0 10px 30px -12px rgba(10, 36, 99, 0.12);
+    }
+    .glass-gold {
+      background: linear-gradient(145deg, rgba(255, 251, 235, 0.96), rgba(239, 246, 255, 0.94));
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      box-shadow: 0 14px 34px -12px rgba(245, 158, 11, 0.2);
+    }
+    .typing-dot { animation: typingBounce 1.4s infinite ease-in-out both; }
+    .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+    .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+    @keyframes typingBounce { 0%, 80%, 100% { transform: scale(0); opacity: 0.4; } 40% { transform: scale(1); opacity: 1; } }
+  </style>
+</head>
+<body class="antialiased selection:bg-brand-gold selection:text-slate-950">
+
+  <div id="scroll-progress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-brand-800 via-brand-gold to-brand-700 z-50 transition-all duration-150" style="width: 0%"></div>
+
+  <nav class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex justify-between items-center">
+      <a href="index.html" class="flex items-center gap-3">
+        <img src="info SIGAP 2026/logo.jpeg" alt="Logo SIBERDAYA" class="w-10 h-10 rounded-xl object-cover bg-white p-0.5 border border-slate-200 shadow-sm" />
+        <div>
+          <span class="font-display font-extrabold tracking-tight text-brand-950 text-base block leading-none">SIBERDAYA</span>
+          <span class="text-[10px] text-amber-600 font-bold tracking-wider uppercase">PR Award • 44.5B.01</span>
+        </div>
+      </a>
+      <div class="hidden md:flex items-center space-x-6 text-xs font-bold uppercase tracking-wider">
+        <a href="index.html" class="text-slate-600 hover:text-brand-800 transition">Beranda</a>
+        <a href="program.html" class="text-slate-600 hover:text-brand-800 transition">Program & Lokasi</a>
+        <a href="dokumentasi.html" class="text-slate-600 hover:text-brand-800 transition">Dokumentasi</a>
+        <a href="tim.html" class="text-brand-800 border-b-2 border-brand-gold pb-1">Tim</a>
+        <a href="faq.html" class="text-slate-600 hover:text-brand-800 transition">FAQ</a>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="openCommandSearch()" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-xl glass-card text-slate-700 hover:text-brand-950 transition">
+          <i data-lucide="search" class="w-3.5 h-3.5 text-amber-600"></i> Cari
+        </button>
+        <button onclick="toggleChat()" class="inline-flex items-center gap-1.5 text-xs font-bold px-4 py-2.5 rounded-xl bg-gradient-to-r from-brand-gold to-brand-goldLight text-slate-950 hover:brightness-105 transition shadow-md shadow-amber-500/20">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Tanya Siba & Daya
+        </button>
+        <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg glass-card text-brand-950"><i data-lucide="menu" class="w-5 h-5"></i></button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden px-4 pb-4 space-y-2 text-xs font-bold uppercase tracking-wider border-t border-slate-200 pt-3 bg-white/95">
+      <a href="index.html" class="block py-1.5 text-slate-600">Beranda</a>
+      <a href="program.html" class="block py-1.5 text-slate-600">Program & Lokasi</a>
+      <a href="dokumentasi.html" class="block py-1.5 text-slate-600">Dokumentasi</a>
+      <a href="tim.html" class="block py-1.5 text-brand-800">Tim</a>
+      <a href="faq.html" class="block py-1.5 text-slate-600">FAQ</a>
+    </div>
+  </nav>
+
+  <!-- Aksen Gelombang Atas Halus -->
+  <div class="relative w-full overflow-hidden pointer-events-none select-none">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none" class="w-full h-16 sm:h-24">
+      <defs>
+        <linearGradient id="topWaveBlueT" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#072264" />
+          <stop offset="50%" stop-color="#1D63DC" />
+          <stop offset="100%" stop-color="#93C5FD" stop-opacity="0.15" />
+        </linearGradient>
+        <linearGradient id="topWaveGoldT" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#F59E0B" />
+          <stop offset="55%" stop-color="#FACC15" />
+          <stop offset="100%" stop-color="#FEF08A" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <path d="M900,0 L1440,0 L1440,75 C1240,65 1060,38 900,0 Z" fill="#60A5FA" fill-opacity="0.18" />
+      <path d="M0,0 L780,0 C540,38 270,68 0,108 Z" fill="#DBEAFE" />
+      <path d="M0,0 L720,0 C490,30 240,54 0,88 Z" fill="url(#topWaveGoldT)" />
+      <path d="M0,0 L640,0 C420,22 200,40 0,68 Z" fill="url(#topWaveBlueT)" />
+    </svg>
+  </div>
+
+  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-8">
+    <div class="text-center max-w-2xl mx-auto mb-8" data-aos="fade-up">
+      <span class="text-amber-600 text-xs font-bold uppercase tracking-widest">Ilmu Komunikasi UBSI • Kelas 44.5B.01</span>
+      <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-brand-950 mt-2 mb-3">Struktur 8 Divisi & Anggota</h1>
+      <p class="text-slate-600 text-sm">54 penggerak tim SIBERDAYA. Klik salah satu poster divisi di bawah untuk melihat slogan dan daftar lengkap anggotanya.</p>
+    </div>
+
+    <div id="division-filters" class="flex flex-wrap justify-center gap-2 mb-8" data-aos="fade-up"></div>
+    <div id="division-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 pb-8" data-aos="fade-up"></div>
+  </main>
+
+  <!-- Aksen Gelombang Bawah Menempel ke Footer -->
+  <div class="relative w-full overflow-hidden pointer-events-none select-none">
+    <svg viewBox="0 0 1440 150" preserveAspectRatio="none" class="w-full h-20 sm:h-32 block">
+      <defs>
+        <linearGradient id="botWaveBlueLT" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#072264" />
+          <stop offset="60%" stop-color="#2575FC" />
+          <stop offset="100%" stop-color="#93C5FD" stop-opacity="0.1" />
+        </linearGradient>
+        <linearGradient id="botWaveGoldRT" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#F59E0B" stop-opacity="0" />
+          <stop offset="35%" stop-color="#F59E0B" />
+          <stop offset="100%" stop-color="#FACC15" />
+        </linearGradient>
+        <linearGradient id="botWaveBlueRT" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#1D5BFF" />
+          <stop offset="65%" stop-color="#072264" />
+          <stop offset="100%" stop-color="#04133B" />
+        </linearGradient>
+      </defs>
+      <path d="M0,95 C230,52 470,88 720,150 L0,150 Z" fill="url(#botWaveBlueLT)" />
+      <path d="M520,150 C860,105 1170,65 1440,8 L1440,150 Z" fill="#DBEAFE" />
+      <path d="M560,150 C890,112 1180,76 1440,24 L1440,150 Z" fill="url(#botWaveGoldRT)" />
+      <path d="M650,150 C950,120 1210,94 1440,54 L1440,150 Z" fill="url(#botWaveBlueRT)" />
+    </svg>
+  </div>
+
+  <!-- Footer 3 Baris -->
+  <footer class="border-t border-slate-200/80 bg-white py-8 px-4 text-center text-xs text-slate-600 space-y-2">
+    <p class="font-bold text-brand-950">SIBERDAYA • Sinergi Beasiswa dan Pemberdayaan Karya</p>
+    <p class="text-slate-600 font-medium">Ilmu Komunikasi UBSI Kelas 44.5B.01</p>
+    <div class="flex flex-wrap items-center justify-center gap-4 pt-1">
+      <a href="https://www.instagram.com/siberdaya_id/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-brand-800 font-semibold hover:underline">
+        <img src="info SIGAP 2026/logo ig.jpeg" alt="IG" class="w-4 h-4 rounded object-cover inline-block" />
+        <span>@siberdaya_id</span>
+      </a>
+      <a href="https://wa.me/6282319709626?text=Halo%20SIBERDAYA%2C%20saya%20butuh%20info%20lebih%20lengkap%20seputar%20program." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-emerald-700 font-semibold hover:underline">
+        <img src="info SIGAP 2026/logo wa.jpeg" alt="WA" class="w-4 h-4 rounded object-cover inline-block" />
+        <span>+62 823-1970-9626</span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Lightbox Detail Divisi -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-4" onclick="closeLightbox(event)">
+    <div class="bg-white max-w-4xl w-full rounded-2xl border border-amber-300 overflow-hidden shadow-2xl relative" onclick="event.stopPropagation()">
+      <button onclick="document.getElementById('lightbox-modal').classList.add('hidden')" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/95 border border-slate-200 text-slate-800 flex items-center justify-center hover:border-brand-gold z-10 shadow">✕</button>
+      <button onclick="navigateLightbox(-1)" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/95 border border-slate-200 text-slate-800 flex items-center justify-center hover:border-brand-gold z-10 shadow">‹</button>
+      <button onclick="navigateLightbox(1)" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/95 border border-slate-200 text-slate-800 flex items-center justify-center hover:border-brand-gold z-10 shadow">›</button>
+
+      <div class="grid md:grid-cols-2">
+        <div class="bg-slate-100 flex items-center justify-center p-4 max-h-[75vh] overflow-hidden">
+          <img id="lightbox-img" src="" alt="Poster Divisi" class="max-h-[70vh] w-auto object-contain rounded-xl" />
+        </div>
+        <div class="p-6 flex flex-col justify-center max-h-[75vh] overflow-y-auto">
+          <h3 id="lightbox-title" class="text-lg sm:text-xl font-bold text-brand-950 mb-2"></h3>
+          <div id="lightbox-desc" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="global-overlays"></div>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
