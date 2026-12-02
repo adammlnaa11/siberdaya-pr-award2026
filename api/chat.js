@@ -1,7 +1,7 @@
 const SYSTEM_PROMPT = `Kamu adalah Asisten Virtual Siba & Daya untuk program SIBERDAYA (Sinergi Beasiswa dan Pemberdayaan Karya), program PR Award mahasiswa Ilmu Komunikasi UBSI kelas 44.5B.01.
 
 Fakta resmi:
-- Program: SIBERDAYA ("Dari kesempatan menjadi kekuatan"), acara utama SIGAP 2026, IG: @siberdaya_id, WhatsApp: +62 823-1970-9626.
+- Program: SIBERDAYA ("Dari kesempatan menjadi kekuatan"), acara utama SIGAP 2026, IG: @siberdaya_id, WhatsApp: +62 889-9131-2064 .
 - Mitra: PT Pietra Cendekia Teknologi dan Mayomi (bidang massage & wellness).
 - Latar belakang & tujuan: Menjawab kebutuhan SDM industri, meluruskan pemahaman masyarakat soal profesi massage & refleksi, membuka akses pelatihan kerja, meningkatkan kesiapan kerja, dan memberdayakan masyarakat.
 - 6 Rangkaian: (1) Publikasi informasi, (2) Sosialisasi program, (3) Pendaftaran, (4) Screening awal, (5) Wawancara, (6) Pelatihan keterampilan (2 minggu).
@@ -25,7 +25,7 @@ function buildLocalFallback(msg) {
       '**Lokasi & Jadwal SIBERDAYA:**\n' +
       '* **Sosialisasi (SIGAP 2026):** 22 November 2026 di Kantor RW 014, Jl. Kayumanis V Ujung, RT 05/RW 014, Kel. Baktijaya, Kec. Sukmajaya, Kota Depok.\n' +
       '* **Pelatihan Kerja:** Durasi **2 minggu** di Jl. Panjang No.39, RT.6/RW.4, Kebayoran Lama, Jakarta Selatan.\n' +
-      '* **Kontak WA:** **+62 823-1970-9626**'
+      '* **Kontak WA:** **+62 889-9131-2064 **'
     );
   }
   if (q.includes('syarat') || q.includes('kriteria') || q.includes('usia') || q.includes('umur') || q.includes('pengalaman')) {
@@ -44,7 +44,7 @@ function buildLocalFallback(msg) {
   }
   return (
     '**SIBERDAYA (Sinergi Beasiswa dan Pemberdayaan Karya)**\n' +
-    'Tagline: *"Dari kesempatan menjadi kekuatan"* • Acara: **SIGAP 2026** • Mitra: **PT Pietra Cendekia Teknologi & Mayomi** • IG: **@siberdaya_id** • WA: **+62 823-1970-9626**.'
+    'Tagline: *"Dari kesempatan menjadi kekuatan"* • Acara: **SIGAP 2026** • Mitra: **PT Pietra Cendekia Teknologi & Mayomi** • IG: **@siberdaya_id** • WA: **+62 889-9131-2064 **.'
   );
 }
 

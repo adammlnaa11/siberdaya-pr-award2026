@@ -133,7 +133,7 @@ window.checkEligibility = function () {
 
   if (checkedCount === checks.length) {
     result.className = 'p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-xs sm:text-sm text-emerald-800 font-semibold';
-    result.textContent = '✓ Memenuhi Kriteria! Anda sesuai dengan persyaratan peserta SIBERDAYA. Pantau info pendaftaran di Instagram @siberdaya_id atau hubungi WA +62 823-1970-9626.';
+    result.textContent = '✓ Memenuhi Kriteria! Anda sesuai dengan persyaratan peserta SIBERDAYA. Pantau info pendaftaran di Instagram @siberdaya_id atau hubungi WA +62 889-9131-2064 .';
   } else {
     result.className = 'p-4 rounded-xl bg-blue-50/80 border border-blue-200 text-xs sm:text-sm text-slate-700';
     result.textContent = `Terpenuhi ${checkedCount} dari ${checks.length} kriteria peserta SIBERDAYA.`;
@@ -440,7 +440,7 @@ const faqItems = [
   { cat: 'SYARAT', q: '7. Apakah peserta wajib memiliki pengalaman kerja sebelumnya?', a: '<strong>Tidak.</strong> Calon peserta tidak diwajibkan memiliki pengalaman kerja sebelumnya di bidang massage dan wellness karena terbuka bagi masyarakat yang ingin belajar dan mengembangkan keterampilan dari dasar.' },
   { cat: 'LOKASI', q: '8. Kapan dan di mana lokasi sosialisasi program dilaksanakan?', a: 'Sosialisasi program (SIGAP 2026) dilaksanakan pada <strong>22 November 2026</strong> di <strong>Kantor RW 014, Jalan Kayumanis V Ujung, RT 05/RW 014, Kelurahan Baktijaya, Kecamatan Sukmajaya, Kota Depok</strong>.' },
   { cat: 'LOKASI', q: '9. Di mana lokasi pelatihan dan berapa lama durasinya?', a: 'Pelatihan berlangsung selama <strong>2 minggu</strong> berlokasi di <strong>Jl. Panjang No.39, RT.6/RW.4, Kebayoran Lama, Kota Jakarta Selatan, Daerah DKI Jakarta</strong>.' },
-  { cat: 'MITRA', q: '10. Apa saja rangkaian kegiatan & di mana info terbarunya?', a: 'Rangkaiannya terdiri dari 6 tahap: publikasi informasi, sosialisasi program, pendaftaran, screening awal, wawancara, dan pelatihan keterampilan (2 minggu). Informasi lebih lanjut dapat dilihat di Instagram <strong>@siberdaya_id</strong> atau WhatsApp <strong>+62 823-1970-9626</strong>.' }
+  { cat: 'MITRA', q: '10. Apa saja rangkaian kegiatan & di mana info terbarunya?', a: 'Rangkaiannya terdiri dari 6 tahap: publikasi informasi, sosialisasi program, pendaftaran, screening awal, wawancara, dan pelatihan keterampilan (2 minggu). Informasi lebih lanjut dapat dilihat di Instagram <strong>@siberdaya_id</strong> atau WhatsApp <strong>+62 889-9131-2064 </strong>.' }
 ];
 
 let selectedFaqCat = 'ALL';
@@ -576,7 +576,7 @@ function mountGlobalOverlays() {
             </div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <a href="https://wa.me/6282319709626?text=Halo%20SIBERDAYA%2C%20saya%20butuh%20info%20lebih%20lengkap%20seputar%20program." target="_blank" rel="noopener noreferrer" title="Butuh Info Lebih lengkap? Chat WhatsApp" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-500 text-white text-[11px] font-extrabold hover:brightness-105 transition shadow-sm">
+            <a href="https://wa.me/6288991312064?text=Halo%20SIBERDAYA%2C%20saya%20butuh%20info%20lebih%20lengkap%20seputar%20program." target="_blank" rel="noopener noreferrer" title="Butuh Info Lebih lengkap? Chat WhatsApp" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-500 text-white text-[11px] font-extrabold hover:brightness-105 transition shadow-sm">
               <img src="info SIGAP 2026/logo wa.jpeg" alt="WA" class="w-4 h-4 rounded object-cover shrink-0" />
               <span>WA</span>
             </a>
@@ -588,7 +588,7 @@ function mountGlobalOverlays() {
           <div class="flex items-start gap-2.5">
             <img src="info SIGAP 2026/Maskot.png" alt="Maskot" class="w-8 h-8 rounded-full object-cover object-top border border-brand-gold shrink-0 mt-0.5" />
             <div class="bg-white border border-slate-200 text-slate-700 p-3.5 rounded-2xl rounded-tl-none max-w-[85%] leading-relaxed shadow-sm">
-              Halo! Saya <strong class="text-brand-950">Siba & Daya</strong>. Tanya info seputar program, acara SIGAP 2026, lokasi pelatihan, kriteria peserta, atau hubungi WhatsApp <strong class="text-emerald-700">+62 823-1970-9626</strong>.
+              Halo! Saya <strong class="text-brand-950">Siba & Daya</strong>. Tanya info seputar program, acara SIGAP 2026, lokasi pelatihan, kriteria peserta, atau hubungi WhatsApp <strong class="text-emerald-700">+62 889-9131-2064 </strong>.
             </div>
           </div>
           <div class="flex flex-wrap gap-1.5 pt-1 pl-10">
@@ -598,7 +598,7 @@ function mountGlobalOverlays() {
             <button onclick="sendQuickPrompt('Di mana lokasi sosialisasi dan pelatihannya?')" class="text-xs bg-white border border-amber-300 text-brand-950 font-semibold px-3 py-1.5 rounded-full hover:bg-amber-50 transition">
               Lokasi & Jadwal?
             </button>
-            <a href="https://wa.me/6282319709626?text=Halo%20SIBERDAYA%2C%20saya%20butuh%20info%20lebih%20lengkap%20seputar%20program." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs bg-emerald-50 border border-emerald-300 text-emerald-800 font-bold px-3 py-1.5 rounded-full hover:bg-emerald-100 transition">
+            <a href="https://wa.me/6288991312064?text=Halo%20SIBERDAYA%2C%20saya%20butuh%20info%20lebih%20lengkap%20seputar%20program." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs bg-emerald-50 border border-emerald-300 text-emerald-800 font-bold px-3 py-1.5 rounded-full hover:bg-emerald-100 transition">
               <img src="info SIGAP 2026/logo wa.jpeg" alt="WA" class="w-4 h-4 rounded object-cover shrink-0" />
               <span>Butuh Info Lebih lengkap?</span>
             </a>
@@ -695,7 +695,7 @@ async function processMessage(message) {
     const replyText = data.reply || data.error || 'Maaf, terjadi kendala memuat jawaban.';
     loadingBubble.innerHTML = formatBotMarkdown(replyText);
   } catch (error) {
-    loadingBubble.innerHTML = 'Koneksi ke server terputus. Anda juga bisa langsung menghubungi WhatsApp <a href="https://wa.me/6282319709626?text=Halo%20SIBERDAYA%2C%20saya%20butuh%20info%20lebih%20lengkap%20seputar%20program." target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline font-semibold">+62 823-1970-9626</a>.';
+    loadingBubble.innerHTML = 'Koneksi ke server terputus. Anda juga bisa langsung menghubungi WhatsApp <a href="https://wa.me/6288991312064?text=Halo%20SIBERDAYA%2C%20saya%20butuh%20info%20lebih%20lengkap%20seputar%20program." target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline font-semibold">+62 889-9131-2064 </a>.';
   }
   const chatMessages = document.getElementById('chat-messages');
   chatMessages.scrollTop = chatMessages.scrollHeight;
