@@ -566,10 +566,10 @@ function mountGlobalOverlays() {
       <div id="chat-window" class="hidden w-[340px] sm:w-[395px] bg-white rounded-2xl shadow-2xl border border-amber-300 overflow-hidden mb-3 flex flex-col">
         <div class="bg-gradient-to-r from-blue-50 via-white to-amber-50 border-b border-slate-200 px-4 py-3 flex justify-between items-center gap-2">
           <div class="flex items-center gap-3 min-w-0">
-            <img src="info SIGAP 2026/Maskot.png" alt="Maskot Siba & Daya" class="w-12 h-12 rounded-2xl object-cover object-top bg-white border-2 border-brand-gold shadow-sm shrink-0" />
+            <img src="info SIGAP 2026/Maskot.png" alt="Maskot Sera" class="w-12 h-12 rounded-2xl object-cover object-top bg-white border-2 border-brand-gold shadow-sm shrink-0" />
             <div class="min-w-0">
               <div class="flex items-center gap-1.5">
-                <p class="font-bold text-sm text-brand-950 truncate">Siba & Daya</p>
+                <p class="font-bold text-sm text-brand-950 truncate">Sera</p>
                 <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block shrink-0"></span>
               </div>
               <p class="text-[11px] text-amber-700 font-semibold truncate">Asisten SIBERDAYA • 44.5B.01</p>
@@ -588,7 +588,7 @@ function mountGlobalOverlays() {
           <div class="flex items-start gap-2.5">
             <img src="info SIGAP 2026/Maskot.png" alt="Maskot" class="w-8 h-8 rounded-full object-cover object-top border border-brand-gold shrink-0 mt-0.5" />
             <div class="bg-white border border-slate-200 text-slate-700 p-3.5 rounded-2xl rounded-tl-none max-w-[85%] leading-relaxed shadow-sm">
-              Halo! Saya <strong class="text-brand-950">Siba & Daya</strong>. Tanya info seputar program, acara SIGAP 2026, lokasi pelatihan, kriteria peserta, atau hubungi WhatsApp <strong class="text-emerald-700">+62 889-9131-2064 </strong>.
+              Halo! Saya <strong class="text-brand-950">Sera</strong>. Tanya info seputar program, acara SIGAP 2026, lokasi pelatihan, kriteria peserta, atau hubungi WhatsApp <strong class="text-emerald-700">+62 889-9131-2064 </strong>.
             </div>
           </div>
           <div class="flex flex-wrap gap-1.5 pt-1 pl-10">
@@ -614,8 +614,8 @@ function mountGlobalOverlays() {
       </div>
 
       <button onclick="toggleChat()" class="ml-auto flex items-center gap-2.5 bg-gradient-to-r from-brand-gold to-brand-goldLight text-slate-950 pl-2 pr-5 py-2 rounded-full shadow-xl shadow-amber-500/25 hover:scale-105 transition font-bold text-sm">
-        <img src="info SIGAP 2026/Maskot.png" alt="Maskot Siba & Daya" class="w-9 h-9 rounded-full object-cover object-top bg-white border border-amber-600/30 shrink-0" />
-        <span>Tanya Siba & Daya</span>
+        <img src="info SIGAP 2026/Maskot.png" alt="Maskot Sera" class="w-9 h-9 rounded-full object-cover object-top bg-white border border-amber-600/30 shrink-0" />
+        <span>Tanya Sera</span>
       </button>
     </div>
   `;
@@ -663,7 +663,7 @@ function appendMessage(text, isUser = false, isLoading = false) {
 
   const avatar = document.createElement('img');
   avatar.src = 'info SIGAP 2026/Maskot.png';
-  avatar.alt = 'Maskot Siba & Daya';
+  avatar.alt = 'Maskot Sera';
   avatar.className = 'w-8 h-8 rounded-full object-cover object-top border border-brand-gold shrink-0 mt-0.5';
 
   const bubble = document.createElement('div');
