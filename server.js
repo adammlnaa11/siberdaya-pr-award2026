@@ -1,97 +1,59 @@
-const http = require('http');
-const fs = require('fs');
-const path = require('path');
-const chatHandler = require('./api/chat');
+const express = require("express");
+const path = require("path");
 
-const envPath = path.join(__dirname, '.env');
-if (fs.existsSync(envPath)) {
-  const envContent = fs.readFileSync(envPath, 'utf-8');
-  envContent.split('\n').forEach((line) => {
-    const trimmed = line.trim();
-    if (!trimmed || trimmed.startsWith('#')) return;
-    const eqIndex = trimmed.indexOf('=');
-    if (eqIndex > -1) {
-      const key = trimmed.slice(0, eqIndex).trim();
-      const val = trimmed.slice(eqIndex + 1).trim().replace(/^["']|["']$/g, '');
-      process.env[key ] = val;
-    }
-  });
-}
-
+const app = express();
 const PORT = process.env.PORT || 3000;
 
-const server = http.createServer(async (req, res) => {
-  const cleanUrl = decodeURIComponent((req.url || '/').split('?')[0]);
+app.use(express.json());
+app.use(express.static(__dirname));
 
-  if (cleanUrl === '/api/chat') {
-    if (req.method === 'OPTIONS') {
-      res.writeHead(204, {
-        'Access-Control-Allow-Origin': '*',
-        'Access-Control-Allow-Methods': 'POST, OPTIONS',
-        'Access-Control-Allow-Headers': 'Content-Type',
+// Endpoint Chatbot Sera
+app.post("/api/chat", async (req, res) => {
+  try {
+    const apiKey = process.env.GEMINI_API_KEY;
+    const { message = "" } = req.body || {};
+
+    if (!apiKey) {
+      return res.json({
+        reply:
+          "Halo! Aku Sera 🌿 Pelatihan terapis SIGAP 2026 x Mayomi ini 100% gratis untuk perempuan usia 18–35 tahun (lokasi pelatihan Cipulir). Untuk pendaftaran langsung hubungi WhatsApp +62 889-9131-2064 ya!",
       });
-      res.end();
-      return;
     }
 
-    let body = '';
-    req.on('data', (chunk) => { body += chunk.toString(); });
-    req.on('end', async () => {
-      try {
-        req.body = body ? JSON.parse(body) : {};
-        res.status = (statusCode) => { res.statusCode = statusCode; return res; };
-        res.json = (data) => {
-          if (!res.headersSent) {
-            res.setHeader('Content-Type', 'application/json');
-          }
-          res.end(JSON.stringify(data));
-        };
-        await chatHandler(req, res);
-      } catch (err) {
-        console.error('Error /api/chat:', err);
-        if (!res.headersSent) {
-          res.statusCode = 500;
-          res.setHeader('Content-Type', 'application/json');
-          res.end(JSON.stringify({ error: err.message || 'Terjadi gangguan pada server asisten virtual.' }));
-        }
+    const systemPrompt =
+      "Kamu adalah Sera, asisten virtual ramah dari SIBERDAYA x Mayomi Family Massage & Wellness (PR Award 2026). Jawab singkat, hangat, Bahasa Indonesia. Info resmi: Pelatihan terapis massage & wellness 100% gratis untuk perempuan usia 18-35 tahun. Lokasi pelatihan: Cipulir, Kebayoran Lama. Cabang penempatan Mayomi: Pasar Minggu, Kebayoran Lama, Bintaro, Gading Serpong. Sosialisasi lapangan: RW 014 Baktijaya Depok. Kontak pendaftaran WhatsApp: +62 889-9131-2064.";
+
+    const response = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemPrompt }] },
+          contents: [{ role: "user", parts: [{ text: message }] }],
+        }),
       }
+    );
+
+    const data = await response.json();
+    const reply =
+      data?.candidates?.[0]?.content?.parts?.[0]?.text ||
+      "Untuk info pendaftaran langsung hubungi WhatsApp resmi kami di +62 889-9131-2064 ya 🌿";
+
+    res.json({ reply });
+  } catch (err) {
+    res.json({
+      reply:
+        "Halo! Untuk info jadwal & pendaftaran SIGAP 2026 x Mayomi, silakan langsung chat WhatsApp resmi kami di +62 889-9131-2064 🌿",
     });
-    return;
-  }
-
-  const relPath = cleanUrl === '/' ? 'index.html' : cleanUrl.replace(/^\/+/, '');
-  const fullPath = path.join(__dirname, relPath);
-  const ext = path.extname(fullPath).toLowerCase();
-  const mimeTypes = {
-    '.html': 'text/html; charset=utf-8',
-    '.js': 'application/javascript; charset=utf-8',
-    '.css': 'text/css; charset=utf-8',
-    '.png': 'image/png',
-    '.jpg': 'image/jpeg',
-    '.jpeg': 'image/jpeg',
-    '.webp': 'image/webp',
-    '.svg': 'image/svg+xml',
-    '.pdf': 'application/pdf',
-    '.json': 'application/json',
-  };
-
-  if (fs.existsSync(fullPath) && fs.statSync(fullPath).isFile()) {
-    res.writeHead(200, { 'Content-Type': mimeTypes[ext] || 'application/octet-stream' });
-    fs.createReadStream(fullPath).pipe(res);
-  } else {
-    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-    res.end('404 Not Found');
   }
 });
 
-server.on('error', (err) => {
-  if (err.code === 'EADDRINUSE') {
-    console.error(`Port ${PORT} sedang digunakan. Hentikan proses Node lama terlebih dahulu.`);
-  } else {
-    console.error('Server error:', err);
-  }
+// Semua rute mengarah ke index.html
+app.get("*", (req, res) => {
+  res.sendFile(path.join(__dirname, "index.html"));
 });
 
-server.listen(PORT, () => {
-  console.log(`Server SIBERDAYA v2 aktif di http://localhost:${PORT}`);
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`SIBERDAYA running on port ${PORT}`);
 });
