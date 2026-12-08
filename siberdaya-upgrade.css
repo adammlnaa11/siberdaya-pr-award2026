@@ -1,88 +1,167 @@
 /* =========================================================
-   SIBERDAYA v2 - SAGE GREEN & WARM CREAM THEME OVERRIDE
-   + EXPRESS TOUR (10-60s) + POSTER GALLERY
+   SIBERDAYA v2 — FULL SAGE GREEN & WARM CREAM THEME
+   Menyesuaikan 100% warna Logo Baru & Seragam Maskot Sera
    ========================================================= */
 
 :root {
   --sage-primary: #5c7650;
-  --sage-dark: #3f5436;
+  --sage-dark: #455c3b;
   --sage-deeper: #293823;
-  --sage-light: #e5ece1;
-  --cream-bg: #faf8f3;
-  --cream-card: #f4ede0;
-  --cream-border: #dfd3bc;
-  --gold-accent: #c59b48;
-  --text-main: #253021;
-  --text-muted: #5a6655;
+  --sage-soft: #dce6d6;
+  --sage-tint: #eef3eb;
+  --cream-main: #efe3c8;
+  --cream-light: #f8f3e8;
+  --cream-card: #fbf8f1;
+  --cream-border: #d5c7a9;
+  --text-dark: #222e1d;
+  --text-muted: #52614c;
 }
 
-/* Override Warna Global & Tailwind Utility Umum */
+/* 1. Background Utama Full Nuansa Hijau Lembut & Krem Logo */
+html,
 body {
-  background-color: var(--cream-bg) !important;
-  color: var(--text-main) !important;
+  background: linear-gradient(180deg, #eef3eb 0%, #f6efe0 45%, #e5ede0 100%) !important;
+  color: var(--text-dark) !important;
 }
 
+/* 2. Navbar & Header */
 header,
 nav,
 .navbar {
-  background-color: rgba(250, 248, 243, 0.94) !important;
-  border-bottom: 1px solid var(--cream-border) !important;
+  background-color: rgba(248, 243, 232, 0.96) !important;
+  border-bottom: 2px solid var(--sage-primary) !important;
   backdrop-filter: blur(10px);
 }
 
-footer,
-.bg-blue-900,
-.bg-blue-950,
-.bg-indigo-900,
-.bg-slate-900 {
-  background-color: var(--sage-deeper) !important;
-  color: #f7f4ec !important;
+/* Link Navigasi Aktif & Hover */
+nav a,
+header a {
+  color: var(--sage-deeper) !important;
 }
 
-.bg-blue-600,
-.bg-blue-700,
-.bg-blue-800,
-.bg-indigo-600,
-.bg-indigo-700 {
-  background-color: var(--sage-primary) !important;
-  border-color: var(--sage-primary) !important;
-}
-
-.hover\:bg-blue-700:hover,
-.hover\:bg-blue-800:hover,
-.hover\:bg-indigo-700:hover {
-  background-color: var(--sage-dark) !important;
-}
-
+nav a:hover,
+header a:hover,
+nav a.active,
+header a.active,
 .text-blue-600,
 .text-blue-700,
 .text-blue-800,
 .text-blue-900,
+.text-sky-600,
+.text-sky-700,
 .text-indigo-600,
 .text-indigo-700 {
   color: var(--sage-primary) !important;
 }
 
-.bg-blue-50,
-.bg-blue-100,
-.bg-indigo-50,
-.bg-sky-50 {
-  background-color: var(--sage-light) !important;
+/* 3. Override Semua Banner / Hero / Section Biru & Kuning Menjadi Full Hijau Sage + Krem */
+section[class*="bg-blue"],
+div[class*="bg-blue"],
+section[class*="from-blue"],
+div[class*="from-blue"],
+section[class*="bg-indigo"],
+div[class*="bg-indigo"],
+section[class*="bg-sky"],
+div[class*="bg-sky"],
+.hero,
+.hero-section {
+  background: linear-gradient(135deg, #455c3b 0%, #5c7650 55%, #374b2f 100%) !important;
+  color: #fbf8f1 !important;
 }
 
+/* Pastikan teks di dalam area hijau gelap tetap krem/putih terbaca jelas */
+section[class*="bg-blue"] h1,
+section[class*="bg-blue"] h2,
+section[class*="bg-blue"] p,
+div[class*="from-blue"] h1,
+div[class*="from-blue"] h2,
+div[class*="from-blue"] p {
+  color: #fbf8f1 !important;
+}
+
+/* Tombol Utama & Aksen (Ubah Biru & Kuning Emas Lama ke Hijau Sage & Krem) */
+.bg-blue-600,
+.bg-blue-700,
+.bg-blue-800,
+.bg-blue-900,
+.bg-indigo-600,
+.bg-indigo-700,
+.bg-sky-600,
+button[class*="bg-blue"],
+a[class*="bg-blue"] {
+  background-color: var(--sage-primary) !important;
+  border-color: var(--sage-dark) !important;
+  color: #ffffff !important;
+}
+
+.hover\:bg-blue-700:hover,
+.hover\:bg-blue-800:hover,
+button[class*="bg-blue"]:hover,
+a[class*="bg-blue"]:hover {
+  background-color: var(--sage-dark) !important;
+}
+
+/* Tombol Kuning "Tanya Sera" di Pojok Kanan Atas & Bawah -> Ubah ke Kombinasi Sage & Krem Logo */
+.bg-amber-400,
+.bg-amber-500,
+.bg-yellow-400,
+.bg-yellow-500,
+button[class*="bg-amber"],
+button[class*="bg-yellow"] {
+  background: linear-gradient(135deg, var(--sage-primary), var(--sage-deeper)) !important;
+  color: var(--cream-main) !important;
+  border: 1.5px solid var(--cream-main) !important;
+}
+
+/* Card & Background Lembut */
+.bg-blue-50,
+.bg-blue-100,
+.bg-sky-50,
+.bg-indigo-50,
+.bg-slate-50,
+.bg-gray-50 {
+  background-color: var(--sage-tint) !important;
+}
+
+.bg-white {
+  background-color: var(--cream-card) !important;
+  border-color: var(--cream-border) !important;
+}
+
+.border-blue-100,
 .border-blue-200,
 .border-blue-300,
 .border-blue-500,
-.border-blue-600 {
+.border-blue-600,
+.border-amber-300,
+.border-amber-400 {
   border-color: var(--sage-primary) !important;
 }
 
-/* Maskot Sera Card */
+/* Footer Full Hijau Tua Logo */
+footer,
+.bg-slate-900,
+.bg-gray-900,
+.bg-blue-950 {
+  background: linear-gradient(180deg, #374b2f 0%, #24331e 100%) !important;
+  color: var(--cream-main) !important;
+  border-top: 3px solid var(--cream-main) !important;
+}
+
+footer a,
+footer p,
+footer span,
+footer h3,
+footer h4 {
+  color: var(--cream-light) !important;
+}
+
+/* Maskot Sera Styling */
 .sera-mascot-badge {
-  background: linear-gradient(135deg, var(--cream-card), #ffffff);
-  border: 2px solid var(--cream-border);
-  border-radius: 1.25rem;
-  box-shadow: 0 12px 30px rgba(41, 56, 35, 0.1);
+  background: var(--cream-card) !important;
+  border: 2px solid var(--sage-primary) !important;
+  border-radius: 1rem !important;
+  object-fit: cover !important;
 }
 
 /* =========================================================
@@ -92,9 +171,10 @@ footer,
   max-width: 1200px;
   margin: 3rem auto;
   padding: 2.5rem 1.25rem;
-  background: var(--cream-card);
-  border: 1px solid var(--cream-border);
+  background: linear-gradient(145deg, #dce6d6 0%, #efe3c8 100%);
+  border: 2px solid var(--sage-primary);
   border-radius: 1.5rem;
+  box-shadow: 0 14px 34px rgba(41, 56, 35, 0.12);
 }
 
 .sd-poster-header {
@@ -105,10 +185,10 @@ footer,
 
 .sd-poster-pill {
   display: inline-block;
-  padding: 0.35rem 0.9rem;
+  padding: 0.35rem 1rem;
   border-radius: 999px;
-  background: var(--sage-light);
-  color: var(--sage-dark);
+  background: var(--sage-deeper);
+  color: var(--cream-main);
   font-weight: 700;
   font-size: 0.8rem;
   letter-spacing: 0.04em;
@@ -118,14 +198,14 @@ footer,
 
 .sd-poster-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.35rem;
 }
 
 .sd-poster-card {
-  background: #ffffff;
-  border: 1px solid var(--cream-border);
-  border-radius: 1rem;
+  background: var(--cream-card);
+  border: 1.5px solid var(--sage-primary);
+  border-radius: 1.1rem;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -134,19 +214,20 @@ footer,
 }
 
 .sd-poster-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 14px 28px rgba(41, 56, 35, 0.12);
+  transform: translateY(-5px);
+  box-shadow: 0 16px 32px rgba(41, 56, 35, 0.18);
 }
 
 .sd-poster-thumb {
   width: 100%;
-  height: 240px;
+  height: 270px;
   object-fit: cover;
-  background: #ebe4d5;
+  background: var(--sage-tint);
+  border-bottom: 1px solid var(--cream-border);
 }
 
 .sd-poster-body {
-  padding: 1rem 1.1rem 1.2rem;
+  padding: 1rem 1.15rem 1.25rem;
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -155,16 +236,16 @@ footer,
 
 .sd-poster-tag {
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--sage-primary);
   text-transform: uppercase;
   margin-bottom: 0.3rem;
 }
 
 .sd-poster-title {
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--text-main);
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--sage-deeper);
   margin: 0 0 0.4rem;
 }
 
@@ -179,7 +260,7 @@ footer,
 .sd-lightbox {
   position: fixed;
   inset: 0;
-  background: rgba(20, 28, 17, 0.88);
+  background: rgba(24, 34, 20, 0.9);
   z-index: 99998;
   display: none;
   align-items: center;
@@ -193,28 +274,29 @@ footer,
 
 .sd-lightbox img {
   max-width: 92vw;
-  max-height: 85vh;
-  border-radius: 0.85rem;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  max-height: 86vh;
+  border-radius: 0.9rem;
+  border: 3px solid var(--cream-main);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
 }
 
 .sd-lightbox-close {
   position: absolute;
   top: 1.25rem;
   right: 1.5rem;
-  background: #ffffff;
-  color: var(--text-main);
+  background: var(--cream-main);
+  color: var(--sage-deeper);
   border: none;
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   border-radius: 999px;
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-size: 1.35rem;
+  font-weight: 800;
   cursor: pointer;
 }
 
 /* =========================================================
-   FITUR BARU: TUR INTERAKTIF 10–60 DETIK (EXPRESS PITCH)
+   FITUR TUR INTERAKTIF 10–60 DETIK (EXPRESS PITCH)
    ========================================================= */
 .sd-tour-launcher {
   position: fixed;
@@ -224,43 +306,43 @@ footer,
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  padding: 0.75rem 1.15rem;
+  padding: 0.78rem 1.2rem;
   border-radius: 999px;
-  border: 2px solid #efe3c8;
-  background: linear-gradient(135deg, var(--sage-primary), var(--sage-dark));
-  color: #ffffff;
+  border: 2px solid var(--cream-main);
+  background: linear-gradient(135deg, var(--sage-primary), var(--sage-deeper));
+  color: var(--cream-light);
   font-weight: 700;
   font-size: 0.88rem;
   cursor: pointer;
-  box-shadow: 0 10px 25px rgba(41, 56, 35, 0.28);
+  box-shadow: 0 10px 26px rgba(36, 51, 30, 0.34);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .sd-tour-launcher:hover {
   transform: translateY(-2px);
-  box-shadow: 0 14px 30px rgba(41, 56, 35, 0.36);
+  box-shadow: 0 14px 32px rgba(36, 51, 30, 0.42);
 }
 
 .sd-tour-pulse {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #f3d286;
-  box-shadow: 0 0 0 0 rgba(243, 210, 134, 0.7);
+  background: var(--cream-main);
+  box-shadow: 0 0 0 0 rgba(239, 227, 200, 0.8);
   animation: sdPulse 1.8s infinite;
 }
 
 @keyframes sdPulse {
-  0% { box-shadow: 0 0 0 0 rgba(243, 210, 134, 0.75); }
-  70% { box-shadow: 0 0 0 10px rgba(243, 210, 134, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(243, 210, 134, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(239, 227, 200, 0.8); }
+  70% { box-shadow: 0 0 0 10px rgba(239, 227, 200, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(239, 227, 200, 0); }
 }
 
 .sd-tour-modal {
   position: fixed;
   inset: 0;
   z-index: 99999;
-  background: rgba(24, 33, 21, 0.84);
+  background: rgba(24, 34, 20, 0.86);
   backdrop-filter: blur(8px);
   display: none;
   align-items: center;
@@ -275,11 +357,11 @@ footer,
 .sd-tour-box {
   width: 100%;
   max-width: 680px;
-  background: var(--cream-bg);
-  border: 2px solid var(--cream-border);
+  background: var(--cream-light);
+  border: 2px solid var(--sage-primary);
   border-radius: 1.5rem;
   overflow: hidden;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
   display: flex;
   flex-direction: column;
 }
@@ -307,7 +389,7 @@ footer,
 .sd-tour-bar-fill {
   height: 100%;
   width: 0%;
-  background: #efe3c8;
+  background: var(--cream-main);
   transition: width 0.1s linear;
 }
 
@@ -339,7 +421,7 @@ footer,
 }
 
 .sd-dur-btn.active {
-  background: #efe3c8;
+  background: var(--cream-main);
   color: var(--sage-deeper);
 }
 
@@ -350,9 +432,9 @@ footer,
 }
 
 .sd-icon-btn {
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(239, 227, 200, 0.35);
   background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
+  color: var(--cream-light);
   border-radius: 999px;
   padding: 0.3rem 0.7rem;
   font-size: 0.78rem;
@@ -383,18 +465,18 @@ footer,
 .sd-tour-sera {
   width: 100%;
   border-radius: 1rem;
-  border: 2px solid var(--cream-border);
+  border: 2px solid var(--sage-primary);
   background: #ffffff;
   padding: 0.35rem;
 }
 
 .sd-tour-badge {
   display: inline-block;
-  background: var(--sage-light);
-  color: var(--sage-dark);
+  background: var(--sage-soft);
+  color: var(--sage-deeper);
   font-size: 0.75rem;
   font-weight: 800;
-  padding: 0.25rem 0.7rem;
+  padding: 0.25rem 0.75rem;
   border-radius: 999px;
   margin-bottom: 0.5rem;
 }
@@ -409,7 +491,7 @@ footer,
 
 .sd-tour-text {
   font-size: 0.93rem;
-  color: var(--text-main);
+  color: var(--text-dark);
   line-height: 1.6;
   margin: 0 0 0.9rem;
 }
@@ -422,19 +504,19 @@ footer,
 }
 
 .sd-tour-chip {
-  background: var(--cream-card);
-  border: 1px solid var(--cream-border);
-  color: var(--sage-dark);
+  background: var(--cream-main);
+  border: 1px solid var(--sage-primary);
+  color: var(--sage-deeper);
   font-size: 0.78rem;
-  font-weight: 600;
+  font-weight: 700;
   padding: 0.28rem 0.65rem;
   border-radius: 0.5rem;
 }
 
 .sd-tour-bottom {
   padding: 0.9rem 1.5rem;
-  background: var(--cream-card);
-  border-top: 1px solid var(--cream-border);
+  background: var(--sage-soft);
+  border-top: 1px solid var(--sage-primary);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -444,9 +526,9 @@ footer,
 .sd-nav-btn {
   padding: 0.55rem 1rem;
   border-radius: 0.7rem;
-  border: 1px solid var(--sage-primary);
-  background: #ffffff;
-  color: var(--sage-primary);
+  border: 1.5px solid var(--sage-primary);
+  background: var(--cream-card);
+  color: var(--sage-deeper);
   font-weight: 700;
   font-size: 0.85rem;
   cursor: pointer;

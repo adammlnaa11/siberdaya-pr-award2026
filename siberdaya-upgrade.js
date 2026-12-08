@@ -1,76 +1,103 @@
 /* =========================================================
    SIBERDAYA v2 UPGRADE SCRIPT
-   1. Auto-replace Logo & Maskot ke Aset Baru (Sera + Logo Sage)
-   2. Auto-render Galeri Poster & Media Kampanye (Anti-Broken Image)
-   3. Fitur Tur Interaktif 10-60 Detik (Auto-play + Suara ID)
+   1. Membaca aset sesuai nama file & kapitalisasi asli di "info SIGAP 2026/"
+   2. Auto-replace Logo & Maskot ke logo_baru.jpeg & Sera.PNG
+   3. Auto-render Galeri Poster & Media Kampanye (tanpa PDF)
+   4. Fitur Tur Interaktif 10-60 Detik (Auto-play + Suara ID)
    ========================================================= */
 
 (function () {
+  const BASE_DIR = "info SIGAP 2026/";
+
   const ASSETS = {
-    logo: "assets-baru/logo-baru.jpeg",
-    sera: "assets-baru/sera.jpg",
+    logo: encodeURI(BASE_DIR + "logo_baru.jpeg"),
+    logoFallback: encodeURI(BASE_DIR + "logo.jpeg"),
+    sera: encodeURI(BASE_DIR + "Sera.PNG"),
+    seraFallback: encodeURI(BASE_DIR + "Maskot.png"),
     posters: [
       {
         tag: "Undangan Kegiatan",
         title: "Sosialisasi & Pelatihan SIGAP 2026",
         desc: "Pelaksanaan di Kantor RW 014 Baktijaya, Sukmajaya, Depok bersama mitra Mayomi.",
-        img: "assets-baru/poster-undangan.jpg",
-      },
-      {
-        tag: "Program Utama",
-        title: "SIGAP 2026 — SIBERDAYA x Mayomi",
-        desc: "Program pelatihan keterampilan terapis profesional gratis dan penyaluran kerja.",
-        img: "assets-baru/sigap-v2.jpg",
+        img: encodeURI(BASE_DIR + "poster undangan V2.jpg"),
       },
       {
         tag: "Rekrutmen & Penyaluran",
         title: "Lowongan Therapist Massage Mayomi",
         desc: "Peluang karier langsung setelah lulus pelatihan untuk perempuan usia 18–35 tahun.",
-        img: "assets-baru/poster-loker.png",
+        img: encodeURI(BASE_DIR + "Poster Loker V2.png"),
       },
       {
         tag: "Media Lapangan",
         title: "Spanduk Sosialisasi SIBERDAYA",
         desc: "Media publikasi utama kegiatan edukasi dan pemberdayaan masyarakat di lapangan.",
-        img: "assets-baru/spanduk-sosialisasi.png",
+        img: encodeURI(BASE_DIR + "Spanduk Sosialisasi V2.png"),
       },
       {
         tag: "X-Banner Event",
         title: "X-Banner Sosialisasi Program",
         desc: "Informasi alur pendaftaran, syarat peserta, dan manfaat sertifikasi pelatihan.",
-        img: "assets-baru/xbanner-sosialisasi.png",
+        img: encodeURI(BASE_DIR + "X-banner sosialisasi V2.png"),
       },
       {
         tag: "X-Banner Wilayah",
         title: "X-Banner Sosialisasi Kaliabang",
         desc: "Perluasan jangkauan informasi program pemberdayaan ke titik komunitas mitra.",
-        img: "assets-baru/xbanner-kaliabang.jpg",
+        img: encodeURI(BASE_DIR + "X banner kaliabang V2.jpg"),
       },
     ],
   };
 
+  // 1. Ganti otomatis Logo & Maskot di seluruh halaman
   function swapBrandAssets() {
     document.querySelectorAll("img").forEach((img) => {
-      const src = (img.getAttribute("src") || "").toLowerCase();
+      const rawSrc = img.getAttribute("src") || "";
+      const src = decodeURIComponent(rawSrc).toLowerCase();
       const alt = (img.getAttribute("alt") || "").toLowerCase();
+
+      // Abaikan gambar di dalam galeri poster dan modal tur agar tidak tertimpa
+      if (img.closest("#sd-poster-gallery") || img.closest("#sd-tour-modal")) return;
 
       if (
         src.includes("logo.jpeg") ||
-        src.includes("logodantagline") ||
+        src.includes("logo dan taglinepr.jpeg") ||
+        src.includes("logo-baru") ||
         (alt.includes("logo") && !src.includes("ig") && !src.includes("wa"))
       ) {
+        img.onerror = function () {
+          this.onerror = null;
+          this.src = ASSETS.logoFallback;
+        };
         img.src = ASSETS.logo;
         img.style.borderRadius = "10px";
+        img.style.objectFit = "contain";
       }
 
-      if (src.includes("maskot") || alt.includes("maskot") || alt.includes("siba")) {
+      if (
+        src.includes("maskot.png") ||
+        src.includes("sera") ||
+        alt.includes("maskot") ||
+        alt.includes("siba") ||
+        alt.includes("sera")
+      ) {
+        img.onerror = function () {
+          this.onerror = null;
+          this.src = ASSETS.seraFallback;
+        };
         img.src = ASSETS.sera;
         img.alt = "Maskot Sera - SIBERDAYA";
         img.classList.add("sera-mascot-badge");
       }
     });
+
+    // Perbarui favicon tab browser ke logo_baru.jpeg
+    const favicon = document.querySelector("link[rel*='icon']");
+    if (favicon) {
+      favicon.href = ASSETS.logo;
+    }
   }
 
+  // 2. Render Galeri Poster di beranda, program, dan dokumentasi (hanya file gambar, tanpa PDF)
   function injectPosterGallery() {
     const path = window.location.pathname.toLowerCase();
     const isTargetPage =
@@ -90,7 +117,7 @@
         <h2 style="font-size:1.75rem;font-weight:800;color:#293823;margin:0 0 0.5rem;">
           Poster, Spanduk & Materi Sosialisasi
         </h2>
-        <p style="color:#5a6655;font-size:0.95rem;margin:0;">
+        <p style="color:#52614c;font-size:0.95rem;margin:0;">
           Klik pada poster untuk memperbesar detail publikasi program SIBERDAYA & Mayomi Family Massage & Wellness.
         </p>
       </div>
@@ -99,8 +126,7 @@
           .map(
             (item) => `
           <article class="sd-poster-card" data-full="${item.img}">
-            <img class="sd-poster-thumb" src="${item.img}" alt="${item.title}" loading="lazy"
-              onerror="this.onerror=null;this.src='${ASSETS.logo}';this.style.objectFit='contain';this.style.padding='1.5rem';" />
+            <img class="sd-poster-thumb" src="${item.img}" alt="${item.title}" loading="lazy" />
             <div class="sd-poster-body">
               <div>
                 <div class="sd-poster-tag">${item.tag}</div>
@@ -145,6 +171,7 @@
     });
   }
 
+  // 3. Fitur Tur Interaktif 10 - 60 Detik
   const TOUR_SLIDES = [
     {
       badge: "01 • Apa Itu SIBERDAYA?",
@@ -181,7 +208,7 @@
     {
       badge: "05 • Layanan Informasi & Konsultasi",
       title: "Tanya Jawab Instan via FAQ, AI Assistant & WhatsApp",
-      text: "Calon peserta dan dewan juri dapat mengecek kelayakan syarat, menanyakan detail program lewat asisten AI di website, atau terhubung langsung ke WhatsApp resmi SIBERDAYA.",
+      text: "Calon peserta dan dewan juri dapat mengecek kelayakan syarat, menanyakan detail program lewat asisten AI Sera di website, atau terhubung langsung ke WhatsApp resmi SIBERDAYA.",
       chips: ["Cek Syarat Cepat", "AI Chatbot Sera", "WA: +62 889-9131-2064"],
       link: "faq.html",
       linkLabel: "Buka Halaman FAQ",
@@ -222,18 +249,18 @@
 
         <div class="sd-tour-body">
           <img class="sd-tour-sera" src="${ASSETS.sera}" alt="Maskot Sera"
-            onerror="this.onerror=null;this.src='${ASSETS.logo}';" />
+            onerror="this.onerror=null;this.src='${ASSETS.seraFallback}';" />
           <div>
             <span class="sd-tour-badge" id="sd-slide-badge"></span>
             <h3 class="sd-tour-heading" id="sd-slide-title"></h3>
             <p class="sd-tour-text" id="sd-slide-text"></p>
             <div class="sd-tour-highlights" id="sd-slide-chips"></div>
-            <a id="sd-slide-link" href="index.html" style="display:inline-block;font-size:0.84rem;font-weight:700;color:#5c7650;text-decoration:underline;"></a>
+            <a id="sd-slide-link" href="index.html" style="display:inline-block;font-size:0.84rem;font-weight:700;color:#455c3b;text-decoration:underline;"></a>
           </div>
         </div>
 
         <div class="sd-tour-bottom">
-          <span id="sd-timer-label" style="font-size:0.8rem;font-weight:700;color:#5a6655;">Slide 1 / ${TOUR_SLIDES.length}</span>
+          <span id="sd-timer-label" style="font-size:0.8rem;font-weight:700;color:#293823;">Slide 1 / ${TOUR_SLIDES.length}</span>
           <div style="display:flex;gap:0.5rem;">
             <button class="sd-nav-btn" id="sd-prev-btn">← Sebelumnya</button>
             <button class="sd-nav-btn primary" id="sd-next-btn">Lanjut →</button>

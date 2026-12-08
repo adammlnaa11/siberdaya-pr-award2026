@@ -3,358 +3,783 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SIBERDAYA • Sinergi Beasiswa dan Pemberdayaan Karya</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>SIBERDAYA x Mayomi — Pemberdayaan & Pelatihan Terapis Profesional</title>
+  <link rel="icon" type="image/jpeg" href="info SIGAP 2026/logo_baru.jpeg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'], display: ['"Plus Jakarta Sans"', 'sans-serif'] },
           colors: {
-            brand: {
-              950: '#0A2463',
-              900: '#103482',
-              800: '#1D4ED8',
-              700: '#2563EB',
-              500: '#3B82F6',
-              gold: '#F59E0B',
-              goldLight: '#FBBF24'
+            sage: {
+              50: '#f3f6f1',
+              100: '#e2eadf',
+              200: '#c6d6c0',
+              500: '#5c7650',
+              600: '#4a6140',
+              700: '#394c31',
+              800: '#293823',
+              900: '#1c2718',
+            },
+            cream: {
+              50: '#fcfaf5',
+              100: '#f7f1e3',
+              200: '#efe3c8',
+              300: '#e0cfa9',
             }
           }
         }
       }
     }
   </script>
-  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@latest"></script>
   <style>
     body {
-      background:
-        radial-gradient(circle at 0% 22%, rgba(37, 99, 235, 0.16) 0%, rgba(255, 255, 255, 0) 38%),
-        radial-gradient(circle at 0% 78%, rgba(245, 158, 11, 0.15) 0%, rgba(255, 255, 255, 0) 38%),
-        radial-gradient(circle at 100% 24%, rgba(245, 158, 11, 0.16) 0%, rgba(255, 255, 255, 0) 38%),
-        radial-gradient(circle at 100% 78%, rgba(37, 99, 235, 0.16) 0%, rgba(255, 255, 255, 0) 40%),
-        linear-gradient(90deg, #EBF3FF 0%, #F9FBFF 22%, #FFFFFF 50%, #FFFDF7 78%, #FFF6DF 100%);
-      color: #0F172A;
-      overflow-x: hidden;
+      background: linear-gradient(180deg, #f3f6f1 0%, #f7f1e3 50%, #eef3eb 100%);
+      color: #1c2718;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
     }
-    .glass-card {
-      background: rgba(255, 255, 255, 0.92);
+    .glass-nav {
+      background: rgba(252, 250, 245, 0.92);
       backdrop-filter: blur(12px);
-      border: 1px solid rgba(29, 78, 216, 0.14);
-      box-shadow: 0 10px 30px -12px rgba(10, 36, 99, 0.12);
     }
-    .glass-gold {
-      background: linear-gradient(145deg, rgba(255, 251, 235, 0.96), rgba(239, 246, 255, 0.94));
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      box-shadow: 0 14px 34px -12px rgba(245, 158, 11, 0.2);
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(239, 227, 200, 0.8); }
+      70% { box-shadow: 0 0 0 10px rgba(239, 227, 200, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 227, 200, 0); }
     }
-    .typing-dot { animation: typingBounce 1.4s infinite ease-in-out both; }
-    .typing-dot:nth-child(1) { animation-delay: -0.32s; }
-    .typing-dot:nth-child(2) { animation-delay: -0.16s; }
-    @keyframes typingBounce { 0%, 80%, 100% { transform: scale(0); opacity: 0.4; } 40% { transform: scale(1); opacity: 1; } }
+    .pulse-dot { animation: pulseRing 1.8s infinite; }
   </style>
-<link rel="stylesheet" href="siberdaya-upgrade.css" /></head>
-<body class="antialiased selection:bg-brand-gold selection:text-slate-950">
+</head>
+<body class="antialiased selection:bg-sage-500 selection:text-white">
 
-  <div id="scroll-progress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-brand-800 via-brand-gold to-brand-700 z-50 transition-all duration-150" style="width: 0%"></div>
-
-  <!-- Navbar -->
-  <nav class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex justify-between items-center">
-      <a href="index.html" class="flex items-center gap-3">
-        <img src="info SIGAP 2026/logo.jpeg" alt="Logo SIBERDAYA" class="w-10 h-10 rounded-xl object-cover bg-white p-0.5 border border-slate-200 shadow-sm" />
+  <!-- NAVBAR -->
+  <header class="glass-nav sticky top-0 z-40 border-b-2 border-sage-500/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="#beranda" class="flex items-center gap-3">
+        <img src="info SIGAP 2026/logo_baru.jpeg" alt="Logo SIBERDAYA" class="h-12 w-12 object-contain rounded-xl border border-sage-200 bg-white p-1 shadow-sm" />
         <div>
-          <span class="font-display font-extrabold tracking-tight text-brand-950 text-base block leading-none">SIBERDAYA</span>
-          <span class="text-[10px] text-amber-600 font-bold tracking-wider uppercase">PR Award • 44.5B.01</span>
+          <span class="block font-extrabold text-lg tracking-tight text-sage-800 leading-none">SIBERDAYA</span>
+          <span class="text-[11px] font-bold tracking-wider uppercase text-sage-500">SIGAP 2026 • x Mayomi</span>
         </div>
       </a>
 
-      <div class="hidden md:flex items-center space-x-6 text-xs font-bold uppercase tracking-wider">
-        <a href="index.html" class="text-brand-800 border-b-2 border-brand-gold pb-1">Beranda</a>
-        <a href="program.html" class="text-slate-600 hover:text-brand-800 transition">Program & Lokasi</a>
-        <a href="dokumentasi.html" class="text-slate-600 hover:text-brand-800 transition">Dokumentasi</a>
-        <a href="tim.html" class="text-slate-600 hover:text-brand-800 transition">Tim</a>
-        <a href="faq.html" class="text-slate-600 hover:text-brand-800 transition">FAQ</a>
-      </div>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-bold text-sage-800">
+        <a href="#beranda" class="hover:text-sage-500 transition">Beranda</a>
+        <a href="#program" class="hover:text-sage-500 transition">Program & Cek Syarat</a>
+        <a href="#poster" class="hover:text-sage-500 transition">Poster & Media</a>
+        <a href="#dokumentasi" class="hover:text-sage-500 transition">Dokumentasi</a>
+        <a href="#tim" class="hover:text-sage-500 transition">Tim 8 Divisi</a>
+        <a href="#faq" class="hover:text-sage-500 transition">FAQ</a>
+      </nav>
 
       <div class="flex items-center gap-2">
-        <button onclick="openCommandSearch()" title="Cari Cepat (Ctrl+K)" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-xl glass-card text-slate-700 hover:text-brand-950 transition">
-          <i data-lucide="search" class="w-3.5 h-3.5 text-amber-600"></i>
-          <span>Cari</span>
-          <kbd class="text-[10px] bg-slate-100 px-1.5 py-0.5 rounded text-slate-500 border border-slate-200">Ctrl K</kbd>
+        <button onclick="openTour(30)" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-cream-200 text-sage-800 border border-sage-500 text-xs font-extrabold hover:bg-cream-300 transition">
+          ▶ Tur Suara Sera
         </button>
-        <button onclick="toggleChat()" class="inline-flex items-center gap-1.5 text-xs font-bold px-4 py-2.5 rounded-xl bg-gradient-to-r from-brand-gold to-brand-goldLight text-slate-950 hover:brightness-105 transition shadow-md shadow-amber-500/20">
-          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Tanya Sera
+        <button onclick="toggleChat(true)" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sage-600 text-cream-50 text-xs sm:text-sm font-bold shadow hover:bg-sage-700 transition">
+          ✨ Tanya Sera
         </button>
-        <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg glass-card text-brand-950">
-          <i data-lucide="menu" class="w-5 h-5"></i>
-        </button>
-      </div>
-    </div>
-
-    <div id="mobile-menu" class="hidden md:hidden px-4 pb-4 space-y-2 text-xs font-bold uppercase tracking-wider border-t border-slate-200 pt-3 bg-white/95">
-      <a href="index.html" class="block py-1.5 text-brand-800">Beranda</a>
-      <a href="program.html" class="block py-1.5 text-slate-600">Program & Lokasi</a>
-      <a href="dokumentasi.html" class="block py-1.5 text-slate-600">Dokumentasi</a>
-      <a href="tim.html" class="block py-1.5 text-slate-600">Tim</a>
-      <a href="faq.html" class="block py-1.5 text-slate-600">FAQ</a>
-    </div>
-  </nav>
-
-  <!-- Aksen Gelombang Atas Halus -->
-  <div class="relative w-full overflow-hidden pointer-events-none select-none">
-    <svg viewBox="0 0 1440 120" preserveAspectRatio="none" class="w-full h-16 sm:h-24">
-      <defs>
-        <linearGradient id="topWaveBlue" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#072264" />
-          <stop offset="50%" stop-color="#1D63DC" />
-          <stop offset="100%" stop-color="#93C5FD" stop-opacity="0.15" />
-        </linearGradient>
-        <linearGradient id="topWaveGold" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#F59E0B" />
-          <stop offset="55%" stop-color="#FACC15" />
-          <stop offset="100%" stop-color="#FEF08A" stop-opacity="0" />
-        </linearGradient>
-      </defs>
-      <path d="M900,0 L1440,0 L1440,75 C1240,65 1060,38 900,0 Z" fill="#60A5FA" fill-opacity="0.18" />
-      <path d="M0,0 L780,0 C540,38 270,68 0,108 Z" fill="#DBEAFE" />
-      <path d="M0,0 L720,0 C490,30 240,54 0,88 Z" fill="url(#topWaveGold)" />
-      <path d="M0,0 L640,0 C420,22 200,40 0,68 Z" fill="url(#topWaveBlue)" />
-    </svg>
-  </div>
-
-  <!-- Hero / Dashboard Beranda -->
-  <header class="relative z-10 pt-4 pb-14 sm:pt-6 sm:pb-16 px-4 sm:px-6">
-    <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-10 items-center">
-      <div class="lg:col-span-7 text-center lg:text-left" data-aos="fade-up">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-gold text-brand-950 text-xs font-bold uppercase tracking-wider mb-5">
-          <span class="w-2 h-2 rounded-full bg-brand-gold"></span>
-          PR Award UBSI • Ilmu Komunikasi 44.5B.01
-        </div>
-
-        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-3 text-brand-950">
-          SIBERDAYA
-        </h1>
-        <p class="text-lg sm:text-xl font-bold text-brand-800 mb-2">
-          Sinergi Beasiswa dan Pemberdayaan Karya
-        </p>
-        <p class="text-xl sm:text-2xl font-bold text-amber-600 italic mb-6">
-          “Dari Kesempatan Menjadi Kekuatan”
-        </p>
-
-        <p class="text-slate-700 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
-          Program pemberdayaan masyarakat melalui akses pelatihan keterampilan kerja di bidang <strong class="text-brand-950">massage dan wellness</strong> bersama <strong class="text-brand-950">PT Pietra Cendekia Teknologi</strong> dan <strong class="text-brand-950">Mayomi</strong>, diwujudkan lewat aksi sosialisasi <strong class="text-brand-800">SIGAP 2026</strong>.
-        </p>
-
-        <div class="flex flex-wrap justify-center lg:justify-start gap-3">
-          <a href="program.html" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-brand-gold to-brand-goldLight text-slate-950 font-bold text-sm hover:brightness-105 transition inline-flex items-center gap-2 shadow-lg shadow-amber-500/25">
-            Eksplor Program & Cek Kriteria <i data-lucide="arrow-right" class="w-4 h-4"></i>
-          </a>
-        </div>
-      </div>
-
-      <!-- Kartu Identitas Visual (Kanan dengan IG & WA) -->
-      <div class="lg:col-span-5" data-aos="zoom-in" data-aos-delay="100">
-        <div class="glass-gold rounded-3xl p-5 shadow-2xl space-y-3.5">
-          <div class="bg-white rounded-2xl p-3 border border-slate-200/80 shadow-inner">
-            <img src="info SIGAP 2026/Maskot.png" alt="Maskot SIBERDAYA" class="w-full max-h-72 object-contain mx-auto rounded-xl" />
-          </div>
-
-          <a href="https://www.instagram.com/siberdaya_id/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 bg-white hover:bg-blue-50/60 border border-slate-200/90 rounded-2xl p-3.5 transition shadow-sm group">
-            <div class="flex items-center gap-3 min-w-0">
-              <img src="info SIGAP 2026/logo ig.jpeg" alt="Identitas Visual SIBERDAYA" class="w-11 h-11 object-cover rounded-xl bg-white p-0.5 border border-slate-200 shrink-0" />
-              <div class="min-w-0">
-                <p class="text-xs font-extrabold text-brand-950 truncate group-hover:text-brand-800 transition">Identitas Visual SIBERDAYA</p>
-                <p class="text-xs text-amber-600 font-bold truncate">Instagram: @siberdaya_id</p>
-              </div>
-            </div>
-            <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-[11px] font-extrabold shrink-0">SIGAP 2026</span>
-          </a>
-
-          <a href="https://wa.me/6288991312064?text=Halo%20SIBERDAYA%2C%20saya%20butuh%20info%20lebih%20lengkap%20seputar%20program." target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 bg-white hover:bg-emerald-50/70 border border-slate-200/90 rounded-2xl p-3 transition shadow-sm group">
-            <div class="flex items-center gap-3 min-w-0">
-              <img src="info SIGAP 2026/logo wa.jpeg" alt="WhatsApp SIBERDAYA" class="w-10 h-10 object-cover rounded-xl shrink-0" />
-              <div class="min-w-0">
-                <p class="text-xs font-extrabold text-brand-950">WhatsApp Resmi</p>
-                <p class="text-xs text-emerald-700 font-bold truncate">+62 889-9131-2064 </p>
-              </div>
-            </div>
-            <span class="text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-lg shrink-0">Chat WA</span>
-          </a>
-        </div>
       </div>
     </div>
   </header>
 
-  <!-- Key Metrics Strip (Jury Highlight) -->
-  <section class="max-w-6xl mx-auto px-4 sm:px-6 mb-14" data-aos="fade-up">
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="glass-card rounded-2xl p-5 text-center">
-        <p class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-800">17–35</p>
-        <p class="text-xs font-bold text-brand-950 uppercase tracking-wider mt-1">Usia Sasaran (Tahun)</p>
-        <p class="text-[11px] text-slate-500 mt-0.5">Tanpa wajib pengalaman</p>
+  <!-- HERO SECTION -->
+  <section id="beranda" class="relative overflow-hidden bg-gradient-to-br from-sage-800 via-sage-600 to-sage-700 text-cream-50 py-16 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cream-200/15 border border-cream-200/40 text-cream-200 text-xs font-bold uppercase tracking-wider">
+          <span>🌿 Kampanye Pemberdayaan Perempuan • PR Award 2026</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight text-white">
+          Pelatihan Terapis Profesional <span class="text-cream-200 underline decoration-cream-300/60">100% Gratis</span> & Siap Kerja di Mayomi
+        </h1>
+        <p class="text-base sm:text-lg text-cream-100/90 leading-relaxed max-w-2xl">
+          Program <strong>SIGAP 2026</strong> kolaborasi <strong>SIBERDAYA</strong> bersama <strong>Mayomi Family Massage & Wellness</strong> membekali perempuan usia 18–35 tahun keterampilan wellness berstandar industri hingga penempatan kerja nyata.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <button onclick="openTour(30)" class="px-6 py-3.5 rounded-xl bg-cream-200 text-sage-900 font-extrabold text-sm shadow-lg hover:bg-cream-100 transition flex items-center gap-2">
+            <span>▶ Dengarkan Penjelasan Sera (10–60 Detik)</span>
+          </button>
+          <a href="https://wa.me/6288991312064?text=Halo%20Admin%20SIBERDAYA,%20saya%20ingin%20bertanya%20tentang%20pelatihan%20SIGAP%202026" target="_blank" class="px-6 py-3.5 rounded-xl bg-sage-900/60 border border-cream-200/50 text-cream-50 font-bold text-sm hover:bg-sage-900 transition flex items-center gap-2">
+            <img src="info SIGAP 2026/logo wa.jpeg" alt="WA" class="w-5 h-5 rounded-full object-cover" />
+            <span>Daftar via WhatsApp</span>
+          </a>
+        </div>
+        <div class="grid grid-cols-3 gap-4 pt-4 border-t border-cream-200/20 max-w-lg">
+          <div>
+            <div class="text-2xl font-extrabold text-cream-200">100%</div>
+            <div class="text-xs text-cream-100/80">Biaya Pelatihan Gratis</div>
+          </div>
+          <div>
+            <div class="text-2xl font-extrabold text-cream-200">4 Cabang</div>
+            <div class="text-xs text-cream-100/80">Penyaluran Kerja Mayomi</div>
+          </div>
+          <div>
+            <div class="text-2xl font-extrabold text-cream-200">8 Divisi</div>
+            <div class="text-xs text-cream-100/80">Ekosistem Tim Pelaksana</div>
+          </div>
+        </div>
       </div>
-      <div class="glass-card rounded-2xl p-5 text-center">
-        <p class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-amber-600">2 Minggu</p>
-        <p class="text-xs font-bold text-brand-950 uppercase tracking-wider mt-1">Pelatihan Intensif</p>
-        <p class="text-[11px] text-slate-500 mt-0.5">Kebayoran Lama, Jakarta Selatan</p>
-      </div>
-      <div class="glass-card rounded-2xl p-5 text-center">
-        <p class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-800">2 Mitra</p>
-        <p class="text-xs font-bold text-brand-950 uppercase tracking-wider mt-1">Kolaborasi Industri</p>
-        <p class="text-[11px] text-slate-500 mt-0.5">PT Pietra & Mayomi</p>
-      </div>
-      <div class="glass-card rounded-2xl p-5 text-center">
-        <p class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-amber-600">8 Divisi</p>
-        <p class="text-xs font-bold text-brand-950 uppercase tracking-wider mt-1">54 Penggerak Tim</p>
-        <p class="text-[11px] text-slate-500 mt-0.5">Ilkom UBSI 44.5B.01</p>
+
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="relative bg-cream-100 p-5 rounded-3xl border-4 border-cream-200 shadow-2xl max-w-sm w-full text-center">
+          <span class="inline-block px-3 py-1 rounded-full bg-sage-600 text-cream-50 text-xs font-bold mb-3">
+            Maskot Resmi • Sera
+          </span>
+          <img src="info SIGAP 2026/Sera.PNG" alt="Maskot Sera SIBERDAYA" class="w-64 h-72 object-contain mx-auto drop-shadow-md" />
+          <div class="mt-3 bg-white p-3.5 rounded-2xl border border-sage-200 text-left">
+            <p class="text-xs font-bold text-sage-700">💬 Kata Sera:</p>
+            <p class="text-xs text-sage-800 mt-1 leading-relaxed">
+              "Halo! Aku Sera. Belum punya pengalaman pijat? Tenang, semua dilatih dari dasar di Cipulir sampai siap kerja!"
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Pilar Strategis Kampanye PR -->
-  <section class="max-w-6xl mx-auto px-4 sm:px-6 mb-14">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-7 gap-3" data-aos="fade-up">
+  <!-- PROGRAM & SIMULASI CEK KELAYAKAN -->
+  <section id="program" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="px-3.5 py-1 rounded-full bg-sage-200 text-sage-800 text-xs font-extrabold uppercase tracking-wider">Program & Kurikulum</span>
+      <h2 class="text-2xl sm:text-4xl font-extrabold text-sage-800 mt-2">Alur Pelatihan & Penempatan Kerja</h2>
+      <p class="text-sm sm:text-base text-sage-700 mt-2">Dirancang terstruktur agar peserta tanpa pengalaman sekalipun mampu menguasai standar pelayanan Mayomi Family Massage & Wellness.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6 mb-12">
+      <div class="bg-cream-50 border-2 border-sage-200 rounded-2xl p-6 shadow-sm">
+        <div class="w-10 h-10 rounded-xl bg-sage-600 text-cream-50 font-extrabold flex items-center justify-center mb-4">1</div>
+        <h3 class="font-extrabold text-lg text-sage-800 mb-2">Sosialisasi & Seleksi</h3>
+        <p class="text-sm text-sage-700 leading-relaxed">Pendaftaran terbuka bagi perempuan usia 18–35 tahun melalui kegiatan sosialisasi lapangan (RW 014 Baktijaya Depok & Kaliabang) maupun online.</p>
+      </div>
+      <div class="bg-cream-50 border-2 border-sage-200 rounded-2xl p-6 shadow-sm">
+        <div class="w-10 h-10 rounded-xl bg-sage-600 text-cream-50 font-extrabold flex items-center justify-center mb-4">2</div>
+        <h3 class="font-extrabold text-lg text-sage-800 mb-2">Pelatihan Intensif Gratis</h3>
+        <p class="text-sm text-sage-700 leading-relaxed">Praktik langsung teknik massage & wellness, etika komunikasi pelanggan, serta standar kebersihan di pusat pelatihan <strong>Cipulir, Kebayoran Lama</strong>.</p>
+      </div>
+      <div class="bg-cream-50 border-2 border-sage-200 rounded-2xl p-6 shadow-sm">
+        <div class="w-10 h-10 rounded-xl bg-sage-600 text-cream-50 font-extrabold flex items-center justify-center mb-4">3</div>
+        <h3 class="font-extrabold text-lg text-sage-800 mb-2">Penyaluran Cabang Mayomi</h3>
+        <p class="text-sm text-sage-700 leading-relaxed">Lulusan tersertifikasi langsung ditempatkan bekerja di cabang <strong>Pasar Minggu, Kebayoran Lama, Bintaro, atau Gading Serpong</strong>.</p>
+      </div>
+    </div>
+
+    <!-- Cek Kelayakan Cepat -->
+    <div class="bg-sage-800 text-cream-50 rounded-3xl p-6 sm:p-10 border-2 border-cream-300 shadow-xl grid lg:grid-cols-2 gap-8 items-center">
       <div>
-        <span class="text-amber-600 text-xs font-bold uppercase tracking-widest">Framework Kampanye</span>
-        <h2 class="font-display text-2xl sm:text-4xl font-bold tracking-tight text-brand-950 mt-1">4 Pilar Eksekusi SIBERDAYA</h2>
+        <span class="text-xs font-bold uppercase tracking-wider text-cream-200">Simulasi Instan</span>
+        <h3 class="text-2xl font-extrabold mt-1">Cek Kelayakan Peserta SIGAP 2026</h3>
+        <p class="text-sm text-cream-100/85 mt-2">Masukkan usia dan status kesiapanmu untuk mengecek apakah kamu memenuhi kriteria pelatihan gratis.</p>
       </div>
-      <a href="program.html" class="text-xs font-bold text-brand-800 hover:underline inline-flex items-center gap-1">
-        Lihat Alur 6 Tahapan Lengkap <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-      </a>
-    </div>
-
-    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
-      <div class="glass-card rounded-2xl p-5" data-aos="fade-up">
-        <span class="text-xs font-extrabold text-amber-600">PILAR 01 • RISET</span>
-        <h3 class="text-base font-bold text-brand-950 mt-1.5 mb-2">Pemetaan Kebutuhan SDM</h3>
-        <p class="text-xs text-slate-600 leading-relaxed">
-          Kunjungan industri ke Mayomi & PT Pietra Cendekia Teknologi untuk memetakan kebutuhan tenaga kerja massage dan wellness.
-        </p>
-      </div>
-      <div class="glass-card rounded-2xl p-5" data-aos="fade-up" data-aos-delay="50">
-        <span class="text-xs font-extrabold text-amber-600">PILAR 02 • EDUKASI</span>
-        <h3 class="text-base font-bold text-brand-950 mt-1.5 mb-2">Sosialisasi SIGAP 2026</h3>
-        <p class="text-xs text-slate-600 leading-relaxed">
-          Meluruskan persepsi masyarakat tentang profesi massage & refleksi pada 22 November 2026 di RW 014 Baktijaya, Depok.
-        </p>
-      </div>
-      <div class="glass-card rounded-2xl p-5" data-aos="fade-up" data-aos-delay="100">
-        <span class="text-xs font-extrabold text-amber-600">PILAR 03 • SELEKSI</span>
-        <h3 class="text-base font-bold text-brand-950 mt-1.5 mb-2">Penjaringan & Wawancara</h3>
-        <p class="text-xs text-slate-600 leading-relaxed">
-          Pendaftaran terbuka usia 17–35 tahun, screening awal, dan wawancara bersama mitra untuk menyaring calon peserta berkomitmen.
-        </p>
-      </div>
-      <div class="glass-card rounded-2xl p-5" data-aos="fade-up" data-aos-delay="150">
-        <span class="text-xs font-extrabold text-amber-600">PILAR 04 • PEMBERDAYAAN</span>
-        <h3 class="text-base font-bold text-brand-950 mt-1.5 mb-2">Pelatihan & Kesiapan Kerja</h3>
-        <p class="text-xs text-slate-600 leading-relaxed">
-          Pelatihan keterampilan dasar hingga siap kerja selama 2 minggu di Kebayoran Lama, Jakarta Selatan.
-        </p>
+      <div class="bg-cream-50 text-sage-900 p-5 rounded-2xl space-y-4">
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-sage-700 mb-1">Jenis Kelamin</label>
+            <select id="cek-gender" class="w-full rounded-xl border border-sage-300 px-3 py-2 text-sm bg-white">
+              <option value="P">Perempuan</option>
+              <option value="L">Laki-laki</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-sage-700 mb-1">Usia Saat Ini (Tahun)</label>
+            <input id="cek-usia" type="number" min="15" max="60" value="23" class="w-full rounded-xl border border-sage-300 px-3 py-2 text-sm bg-white" />
+          </div>
+        </div>
+        <button onclick="cekKelayakan()" class="w-full py-2.5 rounded-xl bg-sage-600 text-cream-50 font-extrabold text-sm hover:bg-sage-700 transition">
+          Cek Hasil Kelayakan
+        </button>
+        <div id="hasil-kelayakan" class="hidden text-xs font-semibold p-3 rounded-xl"></div>
       </div>
     </div>
   </section>
 
-  <!-- Quick Navigation Cards -->
-  <section class="max-w-6xl mx-auto px-4 sm:px-6 pb-12">
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-      <a href="program.html" class="glass-card rounded-2xl p-5 hover:border-brand-gold transition group" data-aos="fade-up">
-        <div class="w-10 h-10 rounded-xl bg-blue-100 text-brand-800 flex items-center justify-center mb-3">
-          <i data-lucide="map-pin" class="w-5 h-5"></i>
-        </div>
-        <h3 class="text-base font-bold text-brand-950 mb-1.5 group-hover:text-brand-800 transition">Program & Lokasi</h3>
-        <p class="text-xs text-slate-600 leading-relaxed mb-3">
-          Alur interaktif 6 tahap, peta lokasi Depok & Kebayoran Lama, serta cek kelayakan peserta.
-        </p>
-        <span class="text-xs font-bold text-brand-800 inline-flex items-center gap-1">Buka Halaman <i data-lucide="chevron-right" class="w-4 h-4"></i></span>
-      </a>
+  <!-- GALERI POSTER, SPANDUK & X-BANNER -->
+  <section id="poster" class="py-16 bg-cream-200/60 border-y-2 border-sage-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="px-3.5 py-1 rounded-full bg-sage-800 text-cream-200 text-xs font-extrabold uppercase tracking-wider">Media & Publikasi</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-sage-800 mt-2">Poster, Spanduk & Materi Kampanye</h2>
+        <p class="text-sm text-sage-700 mt-2">Klik gambar untuk memperbesar tampilan materi publikasi resmi SIBERDAYA & Mayomi.</p>
+      </div>
 
-      <a href="dokumentasi.html" class="glass-gold rounded-2xl p-5 hover:border-amber-500 transition group" data-aos="fade-up" data-aos-delay="50">
-        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-3">
-          <i data-lucide="camera" class="w-5 h-5"></i>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div onclick="openLightbox('info SIGAP 2026/poster undangan V2.jpg', 'Poster Undangan Sosialisasi SIGAP 2026')" class="group cursor-pointer bg-cream-50 rounded-2xl overflow-hidden border-2 border-sage-500/30 hover:border-sage-600 shadow-sm hover:shadow-xl transition">
+          <img src="info SIGAP 2026/poster undangan V2.jpg" alt="Poster Undangan SIGAP 2026" class="w-full h-72 object-cover group-hover:scale-105 transition duration-300" />
+          <div class="p-4">
+            <span class="text-[11px] font-extrabold uppercase text-sage-500">Undangan Kegiatan</span>
+            <h3 class="font-extrabold text-sage-800 text-base mt-0.5">Poster Undangan SIGAP 2026</h3>
+            <p class="text-xs text-sage-700 mt-1">Sosialisasi & pelatihan di Kantor RW 014 Baktijaya, Sukmajaya, Depok.</p>
+          </div>
         </div>
-        <h3 class="text-base font-bold text-brand-950 mb-1.5 group-hover:text-amber-700 transition">Dokumentasi</h3>
-        <p class="text-xs text-slate-700 leading-relaxed mb-3">
-          Galeri foto kegiatan SIGAP 2026, senam, pelatihan kerja, dan tim dengan filter & lightbox.
-        </p>
-        <span class="text-xs font-bold text-amber-700 inline-flex items-center gap-1">Lihat Galeri <i data-lucide="chevron-right" class="w-4 h-4"></i></span>
-      </a>
 
-      <a href="tim.html" class="glass-card rounded-2xl p-5 hover:border-brand-gold transition group" data-aos="fade-up" data-aos-delay="100">
-        <div class="w-10 h-10 rounded-xl bg-blue-100 text-brand-800 flex items-center justify-center mb-3">
-          <i data-lucide="users" class="w-5 h-5"></i>
+        <div onclick="openLightbox('info SIGAP 2026/Poster Loker V2.png', 'Poster Rekrutmen Therapist Massage Mayomi')" class="group cursor-pointer bg-cream-50 rounded-2xl overflow-hidden border-2 border-sage-500/30 hover:border-sage-600 shadow-sm hover:shadow-xl transition">
+          <img src="info SIGAP 2026/Poster Loker V2.png" alt="Poster Loker V2" class="w-full h-72 object-cover group-hover:scale-105 transition duration-300" />
+          <div class="p-4">
+            <span class="text-[11px] font-extrabold uppercase text-sage-500">Rekrutmen & Penyaluran</span>
+            <h3 class="font-extrabold text-sage-800 text-base mt-0.5">Poster Loker Therapist Mayomi</h3>
+            <p class="text-xs text-sage-700 mt-1">Informasi peluang karier langsung bagi lulusan pelatihan usia 18–35 tahun.</p>
+          </div>
         </div>
-        <h3 class="text-base font-bold text-brand-950 mb-1.5 group-hover:text-brand-800 transition">Tim Divisi</h3>
-        <p class="text-xs text-slate-600 leading-relaxed mb-3">
-          Poster resmi 8 divisi PR Award 44.5B.01 lengkap dengan profil anggota saat diklik.
-        </p>
-        <span class="text-xs font-bold text-brand-800 inline-flex items-center gap-1">Lihat Tim <i data-lucide="chevron-right" class="w-4 h-4"></i></span>
-      </a>
 
-      <a href="faq.html" class="glass-card rounded-2xl p-5 hover:border-brand-gold transition group" data-aos="fade-up" data-aos-delay="150">
-        <div class="w-10 h-10 rounded-xl bg-blue-100 text-brand-800 flex items-center justify-center mb-3">
-          <i data-lucide="help-circle" class="w-5 h-5"></i>
+        <div onclick="openLightbox('info SIGAP 2026/Spanduk Sosialisasi V2.png', 'Spanduk Sosialisasi SIBERDAYA')" class="group cursor-pointer bg-cream-50 rounded-2xl overflow-hidden border-2 border-sage-500/30 hover:border-sage-600 shadow-sm hover:shadow-xl transition">
+          <img src="info SIGAP 2026/Spanduk Sosialisasi V2.png" alt="Spanduk Sosialisasi V2" class="w-full h-72 object-contain bg-sage-100 p-2 group-hover:scale-105 transition duration-300" />
+          <div class="p-4">
+            <span class="text-[11px] font-extrabold uppercase text-sage-500">Media Lapangan</span>
+            <h3 class="font-extrabold text-sage-800 text-base mt-0.5">Spanduk Sosialisasi Program</h3>
+            <p class="text-xs text-sage-700 mt-1">Media utama kegiatan sosialisasi tatap muka bersama masyarakat.</p>
+          </div>
         </div>
-        <h3 class="text-base font-bold text-brand-950 mb-1.5 group-hover:text-brand-800 transition">FAQ Program</h3>
-        <p class="text-xs text-slate-600 leading-relaxed mb-3">
-          Tanya jawab lengkap dengan fitur pencarian cepat seputar kriteria, lokasi, dan mitra.
-        </p>
-        <span class="text-xs font-bold text-brand-800 inline-flex items-center gap-1">Buka FAQ <i data-lucide="chevron-right" class="w-4 h-4"></i></span>
-      </a>
+
+        <div onclick="openLightbox('info SIGAP 2026/X-banner sosialisasi V2.png', 'X-Banner Sosialisasi SIBERDAYA')" class="group cursor-pointer bg-cream-50 rounded-2xl overflow-hidden border-2 border-sage-500/30 hover:border-sage-600 shadow-sm hover:shadow-xl transition">
+          <img src="info SIGAP 2026/X-banner sosialisasi V2.png" alt="X-banner sosialisasi V2" class="w-full h-72 object-contain bg-sage-100 p-2 group-hover:scale-105 transition duration-300" />
+          <div class="p-4">
+            <span class="text-[11px] font-extrabold uppercase text-sage-500">X-Banner Event</span>
+            <h3 class="font-extrabold text-sage-800 text-base mt-0.5">X-Banner Sosialisasi Utama</h3>
+            <p class="text-xs text-sage-700 mt-1">Rincian manfaat pelatihan gratis, fasilitas, dan alur pendaftaran.</p>
+          </div>
+        </div>
+
+        <div onclick="openLightbox('info SIGAP 2026/X banner kaliabang V2.jpg', 'X-Banner Sosialisasi Kaliabang')" class="group cursor-pointer bg-cream-50 rounded-2xl overflow-hidden border-2 border-sage-500/30 hover:border-sage-600 shadow-sm hover:shadow-xl transition">
+          <img src="info SIGAP 2026/X banner kaliabang V2.jpg" alt="X banner kaliabang V2" class="w-full h-72 object-contain bg-sage-100 p-2 group-hover:scale-105 transition duration-300" />
+          <div class="p-4">
+            <span class="text-[11px] font-extrabold uppercase text-sage-500">X-Banner Wilayah</span>
+            <h3 class="font-extrabold text-sage-800 text-base mt-0.5">X-Banner Sosialisasi Kaliabang</h3>
+            <p class="text-xs text-sage-700 mt-1">Perluasan jangkauan informasi program pemberdayaan di titik mitra.</p>
+          </div>
+        </div>
+
+        <div onclick="openLightbox('info SIGAP 2026/logo_baru.jpeg', 'Identitas Visual Baru SIBERDAYA')" class="group cursor-pointer bg-cream-50 rounded-2xl overflow-hidden border-2 border-sage-500/30 hover:border-sage-600 shadow-sm hover:shadow-xl transition">
+          <img src="info SIGAP 2026/logo_baru.jpeg" alt="Logo Baru SIBERDAYA" class="w-full h-72 object-contain bg-white p-6 group-hover:scale-105 transition duration-300" />
+          <div class="p-4">
+            <span class="text-[11px] font-extrabold uppercase text-sage-500">Brand Identity</span>
+            <h3 class="font-extrabold text-sage-800 text-base mt-0.5">Logo & Filosofi SIBERDAYA</h3>
+            <p class="text-xs text-sage-700 mt-1">Simbol sinergi edukasi, keterampilan vokasi, dan kesiapan karier profesional.</p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- Aksen Gelombang Bawah Menempel ke Footer -->
-  <div class="relative w-full overflow-hidden pointer-events-none select-none">
-    <svg viewBox="0 0 1440 150" preserveAspectRatio="none" class="w-full h-20 sm:h-32 block">
-      <defs>
-        <linearGradient id="botWaveBlueL" x1="0%" y1="100%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#072264" />
-          <stop offset="60%" stop-color="#2575FC" />
-          <stop offset="100%" stop-color="#93C5FD" stop-opacity="0.1" />
-        </linearGradient>
-        <linearGradient id="botWaveGoldR" x1="0%" y1="100%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#F59E0B" stop-opacity="0" />
-          <stop offset="35%" stop-color="#F59E0B" />
-          <stop offset="100%" stop-color="#FACC15" />
-        </linearGradient>
-        <linearGradient id="botWaveBlueR" x1="0%" y1="100%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#1D5BFF" />
-          <stop offset="65%" stop-color="#072264" />
-          <stop offset="100%" stop-color="#04133B" />
-        </linearGradient>
-      </defs>
-      <path d="M0,95 C230,52 470,88 720,150 L0,150 Z" fill="url(#botWaveBlueL)" />
-      <path d="M520,150 C860,105 1170,65 1440,8 L1440,150 Z" fill="#DBEAFE" />
-      <path d="M560,150 C890,112 1180,76 1440,24 L1440,150 Z" fill="url(#botWaveGoldR)" />
-      <path d="M650,150 C950,120 1210,94 1440,54 L1440,150 Z" fill="url(#botWaveBlueR)" />
-    </svg>
-  </div>
+  <!-- DOKUMENTASI KEGIATAN LAPANGAN -->
+  <section id="dokumentasi" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="px-3.5 py-1 rounded-full bg-sage-200 text-sage-800 text-xs font-extrabold uppercase tracking-wider">Bukti Pelaksanaan</span>
+      <h2 class="text-2xl sm:text-4xl font-extrabold text-sage-800 mt-2">Dokumentasi Kegiatan Lapangan</h2>
+    </div>
 
-  <!-- Footer 3 Baris -->
-  <footer class="border-t border-slate-200/80 bg-white py-8 px-4 text-center text-xs text-slate-600 space-y-2">
-    <p class="font-bold text-brand-950">SIBERDAYA • Sinergi Beasiswa dan Pemberdayaan Karya</p>
-    <p class="text-slate-600 font-medium">Ilmu Komunikasi UBSI Kelas 44.5B.01</p>
-    <div class="flex flex-wrap items-center justify-center gap-4 pt-1">
-      <a href="https://www.instagram.com/siberdaya_id/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-brand-800 font-semibold hover:underline">
-        <img src="info SIGAP 2026/logo ig.jpeg" alt="IG" class="w-4 h-4 rounded object-cover inline-block" />
-        <span>@siberdaya_id</span>
-      </a>
-      <a href="https://wa.me/6288991312064?text=Halo%20SIBERDAYA%2C%20saya%20butuh%20info%20lebih%20lengkap%20seputar%20program." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-emerald-700 font-semibold hover:underline">
-        <img src="info SIGAP 2026/logo wa.jpeg" alt="WA" class="w-4 h-4 rounded object-cover inline-block" />
-        <span>+62 889-9131-2064 </span>
-      </a>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div onclick="openLightbox('info SIGAP 2026/Pelatihan kerja.jpg', 'Pelatihan Kerja Terapis')" class="cursor-pointer bg-cream-50 rounded-2xl overflow-hidden border border-sage-200 shadow-sm">
+        <img src="info SIGAP 2026/Pelatihan kerja.jpg" alt="Pelatihan kerja" class="w-full h-56 object-cover" />
+        <div class="p-4 font-bold text-sm text-sage-800">Sesi Pelatihan Praktik Keterampilan Kerja</div>
+      </div>
+      <div onclick="openLightbox('info SIGAP 2026/Saat berjalan acara nya.jpg', 'Pelaksanaan Sosialisasi SIGAP')" class="cursor-pointer bg-cream-50 rounded-2xl overflow-hidden border border-sage-200 shadow-sm">
+        <img src="info SIGAP 2026/Saat berjalan acara nya.jpg" alt="Saat berjalan acara nya" class="w-full h-56 object-cover" />
+        <div class="p-4 font-bold text-sm text-sage-800">Pemaparan Program & Dialog Bersama Warga</div>
+      </div>
+      <div onclick="openLightbox('info SIGAP 2026/kegiatan senam.png', 'Kegiatan Senam Bersama')" class="cursor-pointer bg-cream-50 rounded-2xl overflow-hidden border border-sage-200 shadow-sm">
+        <img src="info SIGAP 2026/kegiatan senam.png" alt="kegiatan senam" class="w-full h-56 object-cover" />
+        <div class="p-4 font-bold text-sm text-sage-800">Kegiatan Senam & Kebugaran Komunitas</div>
+      </div>
+      <div onclick="openLightbox('info SIGAP 2026/Foto tim pas sosialisasi.jpg', 'Tim Saat Sosialisasi')" class="cursor-pointer bg-cream-50 rounded-2xl overflow-hidden border border-sage-200 shadow-sm">
+        <img src="info SIGAP 2026/Foto tim pas sosialisasi.jpg" alt="Foto tim pas sosialisasi" class="w-full h-56 object-cover" />
+        <div class="p-4 font-bold text-sm text-sage-800">Koordinasi Tim Panitia di Lokasi Sosialisasi</div>
+      </div>
+      <div onclick="openLightbox('info SIGAP 2026/Sesi foto bersama.JPEG', 'Sesi Foto Bersama Peserta')" class="cursor-pointer bg-cream-50 rounded-2xl overflow-hidden border border-sage-200 shadow-sm">
+        <img src="info SIGAP 2026/Sesi foto bersama.JPEG" alt="Sesi foto bersama" class="w-full h-56 object-cover" />
+        <div class="p-4 font-bold text-sm text-sage-800">Sesi Foto Bersama Peserta & Mitra</div>
+      </div>
+      <div onclick="openLightbox('info SIGAP 2026/dokumentasi full team.jpeg', 'Dokumentasi Full Team SIBERDAYA')" class="cursor-pointer bg-cream-50 rounded-2xl overflow-hidden border border-sage-200 shadow-sm">
+        <img src="info SIGAP 2026/dokumentasi full team.jpeg" alt="dokumentasi full team" class="w-full h-56 object-cover" />
+        <div class="p-4 font-bold text-sm text-sage-800">Dokumentasi Full Team SIBERDAYA 2026</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIM 8 DIVISI -->
+  <section id="tim" class="py-16 bg-sage-100/70 border-y border-sage-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="px-3.5 py-1 rounded-full bg-sage-600 text-cream-50 text-xs font-extrabold uppercase tracking-wider">Struktur Organisasi</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-sage-800 mt-2">8 Divisi Pelaksana SIBERDAYA</h2>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-5">
+        <div onclick="openLightbox('info SIGAP 2026/DIVISI HUMAS.png', 'Divisi Humas')" class="cursor-pointer bg-cream-50 rounded-2xl overflow-hidden border border-sage-200 shadow-sm text-center">
+          <img src="info SIGAP 2026/DIVISI HUMAS.png" alt="DIVISI HUMAS" class="w-full h-52 object-cover" />
+          <div class="p-3 font-extrabold text-xs text-sage-800">DIVISI HUMAS</div>
+        </div>
+        <div onclick="openLightbox('info SIGAP 2026/Divisi Host, Booth & Talent Talkshow.png', 'Divisi Host, Booth & Talent Talkshow')" class="cursor-pointer bg-cream-50 rounded-2xl overflow-hidden border border-sage-200 shadow-sm text-center">
+          <img src="info SIGAP 2026/Divisi Host, Booth & Talent Talkshow.png" alt="Divisi Host, Booth & Talent Talkshow" class="w-full h-52 object-cover" />
+          <div class="p-3 font-extrabold text-xs text-sage-800">HOST, BOOTH & TALENT</div>
+        </div>
+        <div onclick="openLightbox('info SIGAP 2026/DIVISI MEDIA KREATIF.png', 'Divisi Media Kreatif')" class="cursor-pointer bg-cream-50 rounded-2xl overflow-hidden border border-sage-200 shadow-sm text-center">
+          <img src="info SIGAP 2026/DIVISI MEDIA KREATIF.png" alt="DIVISI MEDIA KREATIF" class="w-full h-52 object-cover" />
+          <div class="p-3 font-extrabold text-xs text-sage-800">DIVISI MEDIA KREATIF</div>
+        </div>
+        <div onclick="openLightbox('info SIGAP 2026/DIVISI SCRIPT WRITER.png', 'Divisi Script Writer')" class="cursor-pointer bg-cream-50 rounded-2xl overflow-hidden border border-sage-200 shadow-sm text-center">
+          <img src="info SIGAP 2026/DIVISI SCRIPT WRITER.png" alt="DIVISI SCRIPT WRITER" class="w-full h-52 object-cover" />
+          <div class="p-3 font-extrabold text-xs text-sage-800">DIVISI SCRIPT WRITER</div>
+        </div>
+        <div onclick="openLightbox('info SIGAP 2026/DIVISI DOKUMENTASI.png', 'Divisi Dokumentasi')" class="cursor-pointer bg-cream-50 rounded-2xl overflow-hidden border border-sage-200 shadow-sm text-center">
+          <img src="info SIGAP 2026/DIVISI DOKUMENTASI.png" alt="DIVISI DOKUMENTASI" class="w-full h-52 object-cover" />
+          <div class="p-3 font-extrabold text-xs text-sage-800">DIVISI DOKUMENTASI</div>
+        </div>
+        <div onclick="openLightbox('info SIGAP 2026/DIVISI MEDIA KIT.png', 'Divisi Media Kit')" class="cursor-pointer bg-cream-50 rounded-2xl overflow-hidden border border-sage-200 shadow-sm text-center">
+          <img src="info SIGAP 2026/DIVISI MEDIA KIT.png" alt="DIVISI MEDIA KIT" class="w-full h-52 object-cover" />
+          <div class="p-3 font-extrabold text-xs text-sage-800">DIVISI MEDIA KIT</div>
+        </div>
+        <div onclick="openLightbox('info SIGAP 2026/DIVISI VENUE & PERLENGKAPAN.png', 'Divisi Venue & Perlengkapan')" class="cursor-pointer bg-cream-50 rounded-2xl overflow-hidden border border-sage-200 shadow-sm text-center">
+          <img src="info SIGAP 2026/DIVISI VENUE & PERLENGKAPAN.png" alt="DIVISI VENUE & PERLENGKAPAN" class="w-full h-52 object-cover" />
+          <div class="p-3 font-extrabold text-xs text-sage-800">VENUE & PERLENGKAPAN</div>
+        </div>
+        <div onclick="openLightbox('info SIGAP 2026/DIVISI WARDROBE.png', 'Divisi Wardrobe')" class="cursor-pointer bg-cream-50 rounded-2xl overflow-hidden border border-sage-200 shadow-sm text-center">
+          <img src="info SIGAP 2026/DIVISI WARDROBE.png" alt="DIVISI WARDROBE" class="w-full h-52 object-cover" />
+          <div class="p-3 font-extrabold text-xs text-sage-800">DIVISI WARDROBE</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-16 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-10">
+      <span class="px-3.5 py-1 rounded-full bg-sage-200 text-sage-800 text-xs font-extrabold uppercase tracking-wider">Tanya Jawab</span>
+      <h2 class="text-2xl sm:text-4xl font-extrabold text-sage-800 mt-2">Pertanyaan yang Sering Diajukan</h2>
+    </div>
+
+    <div class="space-y-3">
+      <details class="bg-cream-50 border border-sage-300 rounded-2xl p-5" open>
+        <summary class="font-extrabold text-sage-800 cursor-pointer">Apakah pelatihan SIBERDAYA x Mayomi benar-benar gratis?</summary>
+        <p class="text-sm text-sage-700 mt-2 leading-relaxed">Ya, 100% gratis tanpa pungutan biaya pendaftaran maupun biaya pelatihan bagi peserta perempuan usia 18–35 tahun yang lolos seleksi.</p>
+      </details>
+      <details class="bg-cream-50 border border-sage-300 rounded-2xl p-5">
+        <summary class="font-extrabold text-sage-800 cursor-pointer">Di mana lokasi pelatihan dan penempatan kerjanya?</summary>
+        <p class="text-sm text-sage-700 mt-2 leading-relaxed">Pelatihan dilaksanakan di Cipulir, Kebayoran Lama. Lulusan berkesempatan langsung ditempatkan di cabang Mayomi Family Massage & Wellness: Pasar Minggu, Kebayoran Lama, Bintaro, dan Gading Serpong.</p>
+      </details>
+      <details class="bg-cream-50 border border-sage-300 rounded-2xl p-5">
+        <summary class="font-extrabold text-sage-800 cursor-pointer">Bagaimana cara mendaftar atau bertanya langsung?</summary>
+        <p class="text-sm text-sage-700 mt-2 leading-relaxed">Klik tombol <strong>Tanya Sera</strong> di pojok kanan bawah untuk konsultasi dengan AI Assistant, atau hubungi WhatsApp resmi kami di <strong>+62 889-9131-2064</strong>.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-sage-800 text-cream-100 border-t-4 border-cream-200 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <img src="info SIGAP 2026/logo_baru.jpeg" alt="Logo SIBERDAYA" class="w-12 h-12 rounded-xl bg-white p-1 object-contain" />
+        <div>
+          <div class="font-extrabold text-lg text-white">SIBERDAYA • SIGAP 2026</div>
+          <div class="text-xs text-cream-200">Sinergi Pemberdayaan Perempuan x Mayomi Family Massage & Wellness</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="https://wa.me/6288991312064" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sage-700 border border-cream-200/40 text-xs font-bold hover:bg-sage-600 transition">
+          <img src="info SIGAP 2026/logo wa.jpeg" alt="WhatsApp" class="w-5 h-5 rounded-full object-cover" />
+          <span>+62 889-9131-2064</span>
+        </a>
+        <a href="#beranda" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sage-700 border border-cream-200/40 text-xs font-bold hover:bg-sage-600 transition">
+          <img src="info SIGAP 2026/logo ig.jpeg" alt="Instagram" class="w-5 h-5 rounded-full object-cover" />
+          <span>@siberdaya.id</span>
+        </a>
+      </div>
     </div>
   </footer>
 
-  <div id="global-overlays"></div>
-  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-  <script src="app.js"></script>
-<script src="siberdaya-upgrade.js"></script></body>
+  <!-- TOMBOL MELAYANG KIRI BAWAH: TUR SUARA SERA -->
+  <button onclick="openTour(30)" class="fixed left-4 bottom-4 z-40 inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-gradient-to-r from-sage-700 to-sage-800 text-cream-100 border-2 border-cream-200 font-extrabold text-xs sm:text-sm shadow-2xl hover:scale-105 transition">
+    <span class="w-2.5 h-2.5 rounded-full bg-cream-200 pulse-dot"></span>
+    <span>▶ Tur Suara Sera (10–60 Detik)</span>
+  </button>
+
+  <!-- TOMBOL MELAYANG KANAN BAWAH: CHAT SERA -->
+  <button onclick="toggleChat(true)" class="fixed right-4 bottom-4 z-40 inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-sage-600 text-cream-50 border-2 border-cream-200 font-extrabold text-xs sm:text-sm shadow-2xl hover:bg-sage-700 transition">
+    <img src="info SIGAP 2026/Sera.PNG" alt="Sera" class="w-8 h-8 rounded-full bg-cream-100 object-cover border border-cream-200" />
+    <span>Tanya Sera</span>
+  </button>
+
+  <!-- MODAL LIGHTBOX GAMBAR -->
+  <div id="lightbox" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden bg-sage-900/90 backdrop-blur-sm items-center justify-center p-4">
+    <div class="max-w-4xl w-full text-center" onclick="event.stopPropagation()">
+      <img id="lightbox-img" src="" alt="Preview" class="max-h-[80vh] mx-auto rounded-2xl border-4 border-cream-200 shadow-2xl" />
+      <p id="lightbox-caption" class="text-cream-100 font-bold text-sm mt-3"></p>
+      <button onclick="closeLightbox()" class="mt-3 px-5 py-2 rounded-full bg-cream-200 text-sage-900 font-extrabold text-xs">✕ Tutup Preview</button>
+    </div>
+  </div>
+
+  <!-- MODAL TUR INTERAKTIF SUARA SERA -->
+  <div id="tour-modal" class="fixed inset-0 z-50 hidden bg-sage-900/85 backdrop-blur-md items-center justify-center p-4">
+    <div class="bg-cream-50 border-2 border-sage-600 rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl">
+      <div class="bg-sage-800 text-white p-4">
+        <div id="tour-bars" class="flex gap-1.5 mb-3"></div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="inline-flex bg-white/10 p-1 rounded-full gap-1">
+            <button onclick="setTourDuration(15)" data-dur="15" class="dur-btn px-3 py-1 rounded-full text-xs font-bold text-cream-100">15 Detik</button>
+            <button onclick="setTourDuration(30)" data-dur="30" class="dur-btn px-3 py-1 rounded-full text-xs font-bold bg-cream-200 text-sage-900">30 Detik</button>
+            <button onclick="setTourDuration(60)" data-dur="60" class="dur-btn px-3 py-1 rounded-full text-xs font-bold text-cream-100">60 Detik</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="tour-voice-btn" onclick="toggleTourVoice()" class="px-3 py-1 rounded-full bg-white/10 border border-cream-200/30 text-xs font-bold">🔊 Suara Sera: On</button>
+            <button id="tour-pause-btn" onclick="toggleTourPause()" class="px-3 py-1 rounded-full bg-white/10 border border-cream-200/30 text-xs font-bold">⏸ Jeda</button>
+            <button onclick="closeTour()" class="px-3 py-1 rounded-full bg-cream-200 text-sage-900 text-xs font-extrabold">✕</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-6 grid sm:grid-cols-12 gap-5 items-center min-h-[260px]">
+        <div class="sm:col-span-4 flex justify-center">
+          <img id="tour-sera-avatar" src="info SIGAP 2026/Sera.PNG" alt="Sera" class="w-32 sm:w-40 rounded-2xl border-2 border-sage-500 bg-white p-2 shadow transition-all duration-300" />
+        </div>
+        <div class="sm:col-span-8 space-y-2.5">
+          <span id="tour-badge" class="inline-block px-3 py-1 rounded-full bg-sage-200 text-sage-800 text-xs font-extrabold"></span>
+          <h3 id="tour-title" class="text-xl font-extrabold text-sage-800 leading-snug"></h3>
+          <p id="tour-text" class="text-sm text-sage-700 leading-relaxed"></p>
+          <div id="tour-chips" class="flex flex-wrap gap-1.5 pt-1"></div>
+        </div>
+      </div>
+
+      <div class="bg-sage-100 border-t border-sage-200 px-6 py-3.5 flex items-center justify-between">
+        <span id="tour-status" class="text-xs font-bold text-sage-700"></span>
+        <div class="flex gap-2">
+          <button onclick="prevSlide()" class="px-4 py-2 rounded-xl bg-white border border-sage-500 text-sage-800 text-xs font-extrabold">← Sebelumnya</button>
+          <button onclick="nextSlide()" class="px-4 py-2 rounded-xl bg-sage-600 text-cream-50 text-xs font-extrabold">Lanjut →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CHATBOT SERA -->
+  <div id="chat-modal" class="fixed bottom-20 right-4 z-50 hidden w-[92vw] max-w-sm bg-cream-50 border-2 border-sage-600 rounded-3xl shadow-2xl overflow-hidden">
+    <div class="bg-sage-800 text-cream-50 p-4 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <img src="info SIGAP 2026/Sera.PNG" alt="Sera" class="w-9 h-9 rounded-full bg-cream-100 object-cover border border-cream-200" />
+        <div>
+          <div class="font-extrabold text-sm">Sera — Asisten SIBERDAYA</div>
+          <div class="text-[11px] text-cream-200">Online • Info Program & Mayomi</div>
+        </div>
+      </div>
+      <button onclick="toggleChat(false)" class="text-cream-200 hover:text-white font-bold text-lg">✕</button>
+    </div>
+    <div id="chat-messages" class="p-4 h-72 overflow-y-auto space-y-3 text-xs">
+      <div class="bg-sage-100 text-sage-900 p-3 rounded-2xl rounded-tl-none border border-sage-200 leading-relaxed">
+        Halo! Aku <strong>Sera</strong> 🌿 Ada yang ingin kamu tanyakan seputar pelatihan terapis gratis <strong>SIGAP 2026</strong> atau cabang <strong>Mayomi</strong>?
+      </div>
+    </div>
+    <form onsubmit="sendChat(event)" class="p-3 bg-cream-100 border-t border-sage-200 flex gap-2">
+      <input id="chat-input" type="text" placeholder="Tulis pertanyaan..." required class="flex-1 rounded-xl border border-sage-300 px-3 py-2 text-xs bg-white focus:outline-none focus:border-sage-600" />
+      <button type="submit" class="px-4 py-2 rounded-xl bg-sage-600 text-cream-50 font-extrabold text-xs hover:bg-sage-700">Kirim</button>
+    </form>
+  </div>
+
+  <script>
+    // 1. Cek Kelayakan
+    function cekKelayakan() {
+      const gender = document.getElementById('cek-gender').value;
+      const usia = parseInt(document.getElementById('cek-usia').value, 10);
+      const box = document.getElementById('hasil-kelayakan');
+      box.classList.remove('hidden', 'bg-sage-100', 'text-sage-800', 'bg-amber-100', 'text-amber-900');
+
+      if (gender === 'P' && usia >= 18 && usia <= 35) {
+        box.classList.add('bg-sage-100', 'text-sage-800');
+        box.innerHTML = '✅ <strong>Memenuhi Syarat!</strong> Kamu masuk kriteria peserta pelatihan gratis SIGAP 2026. Klik tombol Daftar via WhatsApp untuk konfirmasi jadwal.';
+      } else {
+        box.classList.add('bg-amber-100', 'text-amber-900');
+        box.innerHTML = 'ℹ️ Program SIGAP 2026 saat ini diprioritaskan untuk <strong>Perempuan usia 18–35 tahun</strong>. Silakan hubungi WhatsApp admin untuk info program mitra lainnya.';
+      }
+    }
+
+    // 2. Lightbox Poster & Dokumentasi
+    function openLightbox(src, caption) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-caption').textContent = caption;
+      const lb = document.getElementById('lightbox');
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+    }
+    function closeLightbox() {
+      const lb = document.getElementById('lightbox');
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+    }
+
+    // 3. Tur Interaktif 10 - 60 Detik (Suara Cewek Sera + Sinkron dengan Selesai Bicara)
+    const SLIDES = [
+      {
+        badge: '01 • Perkenalan SIBERDAYA',
+        title: 'Pelatihan Terapis Gratis Menuju Kemandirian Ekonomi',
+        text: 'Halo, aku Sera! Selamat datang di SIBERDAYA. Program ini berkolaborasi dengan Mayomi Family Massage and Wellness untuk melatih perempuan usia 18 sampai 35 tahun secara gratis hingga siap kerja.',
+        chips: ['Gratis 100%', 'Usia 18–35 Tahun', 'Mitra Mayomi']
+      },
+      {
+        badge: '02 • Kurikulum & Penyaluran',
+        title: 'Praktik di Cipulir & Penempatan 4 Cabang Mayomi',
+        text: 'Peserta dibekali keterampilan teknik massage profesional berstandar industri di Cipulir, Kebayoran Lama, lalu berkesempatan langsung bekerja di cabang Pasar Minggu, Kebayoran Lama, Bintaro, atau Gading Serpong.',
+        chips: ['Lokasi Cipulir', 'Sertifikat Resmi', 'Siap Kerja']
+      },
+      {
+        badge: '03 • Aksi & Publikasi Lapangan',
+        title: 'Sosialisasi RW 014 Baktijaya Depok & Media Kampanye',
+        text: 'Kampanye ini dijalankan langsung bersama warga melalui sosialisasi lapangan di RW 014 Baktijaya Depok, penyebaran poster lowongan, spanduk, serta X-banner informasi program.',
+        chips: ['RW 014 Baktijaya', 'Poster & X-Banner', 'Dokumentasi Nyata']
+      },
+      {
+        badge: '04 • Ekosistem 8 Divisi',
+        title: 'Digerakkan oleh 8 Divisi Panitia PR Award 2026',
+        text: 'Seluruh rangkaian program didukung penuh oleh delapan divisi panitia, mulai dari Humas, Media Kreatif, Script Writer, Dokumentasi, hingga Perlengkapan. Yuk hubungi WhatsApp kami jika tertarik bergabung!',
+        chips: ['8 Divisi Aktif', 'PR Award 2026', 'WA: +62 889-9131-2064']
+      }
+    ];
+
+    let tourIdx = 0;
+    let tourTotalSec = 30;
+    let tourPaused = false;
+    let tourVoice = true;
+    let tourElapsed = 0;
+    let tourInterval = null;
+    let isSpeaking = false;
+    let selectedFemaleVoice = null;
+
+    function loadFemaleIndonesianVoice() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices.length) return;
+
+      const idVoices = voices.filter(v =>
+        v.lang.toLowerCase().includes('id') || v.name.toLowerCase().includes('indonesia')
+      );
+
+      const femaleKeywords = ['gadis', 'damayanti', 'google bahasa indonesia', 'female', 'woman', 'perempuan', 'siti', 'putri'];
+      selectedFemaleVoice =
+        idVoices.find(v => femaleKeywords.some(k => v.name.toLowerCase().includes(k))) ||
+        idVoices[0] ||
+        voices.find(v => femaleKeywords.some(k => v.name.toLowerCase().includes(k))) ||
+        null;
+    }
+
+    if ('speechSynthesis' in window) {
+      loadFemaleIndonesianVoice();
+      window.speechSynthesis.onvoiceschanged = loadFemaleIndonesianVoice;
+    }
+
+    function speakAsSera(text, onFinishCallback) {
+      if (!('speechSynthesis' in window)) {
+        isSpeaking = false;
+        return;
+      }
+      window.speechSynthesis.cancel();
+      isSpeaking = false;
+
+      if (!tourVoice) return;
+
+      loadFemaleIndonesianVoice();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'id-ID';
+      if (selectedFemaleVoice) {
+        utterance.voice = selectedFemaleVoice;
+      }
+      utterance.pitch = 1.15;
+      utterance.rate = tourTotalSec <= 15 ? 1.18 : 1.02;
+
+      const seraImg = document.getElementById('tour-sera-avatar');
+
+      utterance.onstart = () => {
+        isSpeaking = true;
+        if (seraImg) seraImg.classList.add('ring-4', 'ring-sage-500', 'scale-105');
+      };
+
+      utterance.onend = () => {
+        isSpeaking = false;
+        if (seraImg) seraImg.classList.remove('ring-4', 'ring-sage-500', 'scale-105');
+        if (!tourPaused && typeof onFinishCallback === 'function') {
+          setTimeout(onFinishCallback, 600);
+        }
+      };
+
+      utterance.onerror = () => {
+        isSpeaking = false;
+        if (seraImg) seraImg.classList.remove('ring-4', 'ring-sage-500', 'scale-105');
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function openTour(sec = 30) {
+      tourTotalSec = sec;
+      tourPaused = false;
+      document.getElementById('tour-pause-btn').textContent = '⏸ Jeda';
+      document.getElementById('tour-voice-btn').textContent = tourVoice ? '🔊 Suara Sera: On' : '🔇 Suara: Off';
+
+      const bars = document.getElementById('tour-bars');
+      bars.innerHTML = SLIDES.map(() => '<div class="flex-1 h-1 bg-white/25 rounded-full overflow-hidden"><div class="tour-fill h-full w-0 bg-cream-200 transition-all duration-150"></div></div>').join('');
+
+      const modal = document.getElementById('tour-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      renderTourSlide(0);
+      clearInterval(tourInterval);
+      tourInterval = setInterval(tickTour, 100);
+    }
+
+    function closeTour() {
+      const modal = document.getElementById('tour-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      clearInterval(tourInterval);
+      isSpeaking = false;
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    function setTourDuration(sec) {
+      tourTotalSec = sec;
+      document.querySelectorAll('.dur-btn').forEach(b => {
+        const active = parseInt(b.dataset.dur, 10) === sec;
+        b.className = active
+          ? 'dur-btn px-3 py-1 rounded-full text-xs font-bold bg-cream-200 text-sage-900'
+          : 'dur-btn px-3 py-1 rounded-full text-xs font-bold text-cream-100';
+      });
+      renderTourSlide(0);
+    }
+
+    function advanceAfterSpeech() {
+      if (tourPaused) return;
+      if (tourIdx < SLIDES.length - 1) {
+        renderTourSlide(tourIdx + 1);
+      } else {
+        const fills = document.querySelectorAll('.tour-fill');
+        if (fills[tourIdx]) fills[tourIdx].style.width = '100%';
+        tourPaused = true;
+        document.getElementById('tour-pause-btn').textContent = '↻ Ulangi';
+        document.getElementById('tour-status').textContent = 'Selesai • Penjelasan Sera Lengkap';
+      }
+    }
+
+    function renderTourSlide(idx) {
+      tourIdx = idx;
+      tourElapsed = 0;
+      const s = SLIDES[tourIdx];
+      document.getElementById('tour-badge').textContent = s.badge;
+      document.getElementById('tour-title').textContent = s.title;
+      document.getElementById('tour-text').textContent = s.text;
+      document.getElementById('tour-chips').innerHTML = s.chips
+        .map(c => `<span class="px-2.5 py-1 rounded-lg bg-cream-200 text-sage-900 text-xs font-bold">✓ ${c}</span>`)
+        .join('');
+
+      document.getElementById('tour-status').textContent = tourVoice
+        ? `🎙️ Sera menjelaskan (${tourIdx + 1}/${SLIDES.length})`
+        : `Slide ${tourIdx + 1} / ${SLIDES.length} • Mode Tanpa Suara`;
+
+      document.querySelectorAll('.tour-fill').forEach((el, i) => {
+        el.style.width = i < tourIdx ? '100%' : '0%';
+      });
+
+      if (tourVoice) {
+        speakAsSera(`${s.title}. ${s.text}`, advanceAfterSpeech);
+      } else if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function tickTour() {
+      if (tourPaused) return;
+      const fills = document.querySelectorAll('.tour-fill');
+
+      if (tourVoice) {
+        const s = SLIDES[tourIdx];
+        const estDurationMs = Math.max(4500, s.text.length * 68);
+        tourElapsed += 100;
+        const pct = isSpeaking ? Math.min(94, (tourElapsed / estDurationMs) * 100) : 100;
+        if (fills[tourIdx]) fills[tourIdx].style.width = pct + '%';
+        return;
+      }
+
+      const perSlideMs = (tourTotalSec * 1000) / SLIDES.length;
+      tourElapsed += 100;
+      if (fills[tourIdx]) fills[tourIdx].style.width = Math.min(100, (tourElapsed / perSlideMs) * 100) + '%';
+      if (tourElapsed >= perSlideMs) {
+        if (tourIdx < SLIDES.length - 1) renderTourSlide(tourIdx + 1);
+        else {
+          tourPaused = true;
+          document.getElementById('tour-pause-btn').textContent = '↻ Ulangi';
+        }
+      }
+    }
+
+    function toggleTourPause() {
+      if (tourIdx === SLIDES.length - 1 && tourPaused) {
+        openTour(tourTotalSec);
+        return;
+      }
+      tourPaused = !tourPaused;
+      document.getElementById('tour-pause-btn').textContent = tourPaused ? '▶ Lanjut' : '⏸ Jeda';
+
+      if ('speechSynthesis' in window && tourVoice) {
+        if (tourPaused) {
+          window.speechSynthesis.pause();
+        } else if (window.speechSynthesis.paused) {
+          window.speechSynthesis.resume();
+        } else {
+          renderTourSlide(tourIdx);
+        }
+      }
+    }
+
+    function toggleTourVoice() {
+      tourVoice = !tourVoice;
+      document.getElementById('tour-voice-btn').textContent = tourVoice ? '🔊 Suara Sera: On' : '🔇 Suara: Off';
+      renderTourSlide(tourIdx);
+    }
+
+    function prevSlide() {
+      tourPaused = false;
+      document.getElementById('tour-pause-btn').textContent = '⏸ Jeda';
+      renderTourSlide(Math.max(0, tourIdx - 1));
+    }
+
+    function nextSlide() {
+      tourPaused = false;
+      document.getElementById('tour-pause-btn').textContent = '⏸ Jeda';
+      if (tourIdx < SLIDES.length - 1) renderTourSlide(tourIdx + 1);
+      else closeTour();
+    }
+
+    // 4. Chatbot Sera (/api/chat)
+    function toggleChat(show) {
+      const m = document.getElementById('chat-modal');
+      m.classList.toggle('hidden', !show);
+    }
+
+    async function sendChat(e) {
+      e.preventDefault();
+      const input = document.getElementById('chat-input');
+      const box = document.getElementById('chat-messages');
+      const msg = input.value.trim();
+      if (!msg) return;
+
+      box.innerHTML += `<div class="bg-sage-600 text-cream-50 p-3 rounded-2xl rounded-tr-none ml-8">${msg}</div>`;
+      input.value = '';
+      box.scrollTop = box.scrollHeight;
+
+      const loadingId = 'load-' + Date.now();
+      box.innerHTML += `<div id="${loadingId}" class="bg-sage-100 text-sage-600 p-3 rounded-2xl rounded-tl-none mr-8 italic">Sera sedang mengetik...</div>`;
+      box.scrollTop = box.scrollHeight;
+
+      try {
+        const res = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: msg })
+        });
+        const data = await res.json();
+        document.getElementById(loadingId).remove();
+        const reply = data.reply || 'Silakan hubungi WhatsApp resmi kami di +62 889-9131-2064 ya!';
+        box.innerHTML += `<div class="bg-sage-100 text-sage-900 p-3 rounded-2xl rounded-tl-none border border-sage-200 mr-6 leading-relaxed">${reply.replace(/\n/g, '<br>')}</div>`;
+      } catch (err) {
+        document.getElementById(loadingId).remove();
+        box.innerHTML += `<div class="bg-sage-100 text-sage-900 p-3 rounded-2xl rounded-tl-none mr-6">Untuk info pendaftaran langsung, silakan hubungi WhatsApp resmi kami di <strong>+62 889-9131-2064</strong> 🌿</div>`;
+      }
+      box.scrollTop = box.scrollHeight;
+    }
+  </script>
+</body>
 </html>

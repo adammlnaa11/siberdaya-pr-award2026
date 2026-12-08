@@ -13,7 +13,7 @@ if (fs.existsSync(envPath)) {
     if (eqIndex > -1) {
       const key = trimmed.slice(0, eqIndex).trim();
       const val = trimmed.slice(eqIndex + 1).trim().replace(/^["']|["']$/g, '');
-      process.env[key] = val;
+      process.env[key ] = val;
     }
   });
 }
